@@ -45,3 +45,37 @@ describe("LandingPage", () => {
     expect(screen.queryByText(/lock finished weeks/)).toBeNull();
   });
 });
+
+describe("LandingPage content", () => {
+  it("shows the description, each area's copy and points, and the notice about weeks", () => {
+    me.value = undefined;
+    renderPage();
+    expect(
+      screen.getByText("Record the hours you work and review them in one place."),
+    ).toBeDefined();
+    expect(screen.queryByRole("link", { name: "Home" })).toBeNull();
+    for (const area of primaryAreas) {
+      expect(screen.getByRole("heading", { level: 2, name: area.label })).toBeDefined();
+      expect(screen.getByText(area.description)).toBeDefined();
+      for (const point of area.points) expect(screen.getByText(point)).toBeDefined();
+    }
+    expect(screen.getByText("Weeks run Monday to Sunday")).toBeDefined();
+    expect(screen.getByText(/until an Admin locks that week/)).toBeDefined();
+  });
+
+  it("shows the Admin note once, on Review entries only", () => {
+    me.value = { name: "Priya Raman", roles: ["Reader", "Admin"] };
+    renderPage();
+    expect(screen.getAllByText(/lock finished weeks/)).toHaveLength(1);
+    const review = screen.getByRole("link", { name: /Review entries/ });
+    expect(review.textContent).toContain("Switch to Everyone’s entries and lock finished weeks");
+    const record = screen.getByRole("link", { name: /Record a time entry/ });
+    expect(record.textContent).not.toContain("lock finished weeks");
+  });
+
+  it("greets by the first of several names", () => {
+    me.value = { name: "Ana Maria Lopez", roles: [] };
+    renderPage();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Welcome, Ana");
+  });
+});
