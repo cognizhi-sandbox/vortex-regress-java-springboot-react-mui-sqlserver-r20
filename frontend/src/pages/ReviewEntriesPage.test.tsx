@@ -28,7 +28,7 @@ describe("ReviewEntriesPage", () => {
   });
 
   it("[CGNZ97-C-0007] renders the shared error frame, and Retry loads the page again", async () => {
-    const fetchMock = vi.fn(async () => new Response("", { status: 500 }));
+    const fetchMock = vi.fn<() => Promise<Response>>(async () => new Response("", { status: 500 }));
     vi.stubGlobal("fetch", fetchMock);
     renderPage();
     expect(await screen.findByTestId("error-frame")).toBeDefined();
