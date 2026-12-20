@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import type { Server } from "node:http";
+import { join, resolve } from "node:path";
 
 import {
   OPEN_DATE,
@@ -35,6 +39,93 @@ test.beforeEach(() => {
 });
 
 const admin = () => token({ sub: newUser("admin"), roles: ["Admin"] });
+// The database files the application applies at start (schema from the entities, objects.sql for
+// triggers). The suite has no SQL client, so the stored table and its trigger are read from them.
+const dbFile = (name: string) =>
+  readFileSync(resolve(process.cwd(), "backend/src/main/resources/db", name), "utf8");
+const SQL_JAVA = `import java.sql.*;
+import java.util.*;
+
+/**
+ * Direct SQL for CGNZ97-C-0030. Run as \`java -cp <mssql-jdbc jar> Sql.java <rawNote> <updatedRawNote>\`
+ * with DATABASE_URL, DATABASE_USER and DATABASE_PASSWORD set (the application's own database).
+ * It finds the running application's schema (a throwaway schema whose session lock is held) and the
+ * table with a note column, INSERTs a row with the raw note by SQL, reads the stored note, UPDATEs
+ * the note by SQL, reads it again, deletes the row, and prints "inserted=<note>" and "updated=<note>".
+ */
+public class Sql {
+  public static void main(String[] a) throws Exception {
+    try (Connection c = DriverManager.getConnection(
+        System.getenv("DATABASE_URL"), System.getenv("DATABASE_USER"), System.getenv("DATABASE_PASSWORD"))) {
+      String schema = null, table = null;
+      try (PreparedStatement p = c.prepareStatement(
+          "SELECT TOP 1 s.name, t.name FROM sys.schemas s JOIN sys.tables t ON t.schema_id = s.schema_id"
+              + " JOIN sys.columns k ON k.object_id = t.object_id AND k.name = 'note'"
+              + " WHERE s.name LIKE 't[_]%' AND APPLOCK_TEST('public', s.name, 'Exclusive', 'Session') = 0"
+              + " ORDER BY s.schema_id DESC");
+          ResultSet r = p.executeQuery()) {
+        if (r.next()) { schema = r.getString(1); table = r.getString(2); }
+      }
+      if (schema == null) throw new IllegalStateException("no schema with a table holding a note column");
+      String q = "[" + schema + "].[" + table + "]";
+
+      List<String> cols = new ArrayList<>(), vals = new ArrayList<>();
+      try (PreparedStatement p = c.prepareStatement(
+          "SELECT k.name, ty.name, k.is_nullable, k.is_identity, k.is_computed, k.default_object_id"
+              + " FROM sys.columns k JOIN sys.types ty ON ty.user_type_id = k.user_type_id"
+              + " WHERE k.object_id = OBJECT_ID(?) ORDER BY k.column_id")) {
+        p.setString(1, q);
+        try (ResultSet r = p.executeQuery()) {
+          while (r.next()) {
+            String n = r.getString(1), ty = r.getString(2);
+            if (r.getBoolean(4) || r.getBoolean(5)) continue;
+            if (n.equals("note")) { cols.add(n); vals.add("?"); continue; }
+            if (r.getBoolean(3) || r.getInt(6) != 0) continue;
+            cols.add(n);
+            vals.add(switch (ty) {
+              case "date", "datetime", "datetime2", "smalldatetime" -> "'2000-01-03'";
+              case "decimal", "numeric", "float", "real", "money", "int", "bigint", "smallint", "tinyint", "bit" -> "1";
+              default -> "N'sql-test'";
+            });
+          }
+        }
+      }
+      String id;
+      try (PreparedStatement p = c.prepareStatement(
+          "INSERT INTO " + q + " (" + String.join(",", cols.stream().map(x -> "[" + x + "]").toList()) + ") VALUES ("
+              + String.join(",", vals) + ")", Statement.RETURN_GENERATED_KEYS)) {
+        p.setString(1, a[0]);
+        p.executeUpdate();
+        try (ResultSet g = p.getGeneratedKeys()) { g.next(); id = g.getString(1); }
+      }
+      String key = "(SELECT TOP 1 name FROM sys.columns WHERE object_id = OBJECT_ID('" + q + "') AND is_identity = 1)";
+      String idCol;
+      try (Statement s = c.createStatement(); ResultSet r = s.executeQuery("SELECT " + key)) { r.next(); idCol = r.getString(1); }
+      try {
+        System.out.println("inserted=" + note(c, q, idCol, id));
+        try (PreparedStatement p = c.prepareStatement("UPDATE " + q + " SET [note] = ? WHERE [" + idCol + "] = ?")) {
+          p.setString(1, a[1]);
+          p.setString(2, id);
+          p.executeUpdate();
+        }
+        System.out.println("updated=" + note(c, q, idCol, id));
+      } finally {
+        try (PreparedStatement p = c.prepareStatement("DELETE FROM " + q + " WHERE [" + idCol + "] = ?")) {
+          p.setString(1, id);
+          p.executeUpdate();
+        }
+      }
+    }
+  }
+
+  static String note(Connection c, String q, String idCol, String id) throws SQLException {
+    try (PreparedStatement p = c.prepareStatement("SELECT [note] FROM " + q + " WHERE [" + idCol + "] = ?")) {
+      p.setString(1, id);
+      try (ResultSet r = p.executeQuery()) { r.next(); return r.getString(1); }
+    }
+  }
+}
+`;
 const mark = (p: string) => `${p}-${Math.random().toString(36).slice(2, 8)}`;
 
 // case: CGNZ97-C-0023@v1
@@ -91,7 +182,11 @@ test("[CGNZ97-C-0025] a Notification error does not fail the save, which answers
   expect(res.status()).toBeLessThan(300);
   expect(elapsed).toBeLessThan(1000);
 
-  expect((await listEntries(request, t)).some((e) => e.note === note)).toBe(true);
+  // Read the stored row back: the save must have persisted despite the Notification error.
+  const saved = (await res.json()) as { id?: number | string };
+  expect(saved.id).toBeDefined();
+  const row = (await listEntries(request, t)).find((e) => e.note === note);
+  expect(row?.hours).toBe(1);
   await expect
     .poll(() => logLines().slice(before).some((l) => /notif/i.test(l) && /warn|error|fail/i.test(l)))
     .toBe(true);
@@ -153,30 +248,50 @@ test("[CGNZ97-C-0029] exactly one structured log line is written for a save", as
 });
 
 // case: CGNZ97-C-0030@v1
-// The database cannot be reached by SQL from a Playwright spec, so "any means" is covered by the two
-// ways the API has of writing a note: an insert (POST) and an update (PUT); both run the trigger.
-test("[CGNZ97-C-0030] the note '  worked   on  report  ' is stored as 'worked on report' on insert and on update", async ({
-  request,
-}) => {
-  const t = token({ sub: newUser("reader"), roles: ["Reader"] });
-  const messy = "  worked   on  report  ";
-  const first = await mustSave(request, t, { date: OPEN_DATE, hours: 1, note: messy });
-  const second = await mustSave(request, t, { date: OPEN_DATE, hours: 2, note: "placeholder" });
-  const upd = await request.put(`/api/time-entries/${second.id}`, {
-    headers: auth(t),
-    data: { date: OPEN_DATE, hours: 2, note: messy },
+// The case inserts and updates rows by SQL. SQL_JAVA (written to a temp file and run) does that against the application's own
+// database (DATABASE_URL), using the SQL Server JDBC driver the backend already ships, and reports
+// the stored note after the INSERT and after the UPDATE.
+test("[CGNZ97-C-0030] the note '  worked   on  report  ' is stored as 'worked on report' on insert and on update", () => {
+  const raw = "  worked   on  report  ";
+  const jar = execFileSync("bash", [
+    "-c",
+    'ls "$HOME"/.m2/repository/com/microsoft/sqlserver/mssql-jdbc/*/mssql-jdbc-*.jar | head -1',
+  ])
+    .toString()
+    .trim();
+  expect(jar, "the SQL Server JDBC driver is in the local Maven repository").not.toEqual("");
+  const dir = mkdtempSync(join(tmpdir(), "c30-"));
+  const sqlFile = join(dir, "Sql.java");
+  writeFileSync(sqlFile, SQL_JAVA);
+  const out = execFileSync("java", ["-cp", jar, sqlFile, raw, raw], {
+    encoding: "utf8",
   });
-  expect(upd.status()).toBeLessThan(300);
-
-  const rows = await listEntries(request, t);
-  expect(rows.map((r) => r.note).sort()).toEqual(["worked on report", "worked on report"]);
-  expect(first.id).not.toEqual(second.id);
+  expect(out.split("\n").filter(Boolean)).toEqual([
+    "inserted=worked on report",
+    "updated=worked on report",
+  ]);
 });
 
 // case: CGNZ97-C-0031@v1
 test("[CGNZ97-C-0031] a stored entry holds only user id, date, hours and note (plus its key)", async ({
   request,
 }) => {
+  // The table's own columns, from the generated schema: the table that holds a note.
+  const table = dbFile("schema.sql")
+    .split(/create\s+table/i)
+    .slice(1)
+    .find((t) => /\bnote\b/i.test(t));
+  expect(table, "schema.sql has a table with a note column").toBeDefined();
+  const columns = (table ?? "")
+    .slice((table?.indexOf("(") ?? -1) + 1)
+    .split("\n")
+    .map((l) => l.trim().match(/^(\w+)\s+\w+/)?.[1]?.toLowerCase())
+    .filter((c): c is string => !!c && !["primary", "constraint", "foreign", "unique"].includes(c));
+  expect(columns.sort()).toEqual(
+    columns.filter((c) => /^(id|user_?id|entry_?date|date|hours|note)$/.test(c)).sort(),
+  );
+  expect(columns).toEqual(expect.arrayContaining(["hours", "note"]));
+
   const sub = newUser("reader");
   const t = token({ sub, roles: ["Reader"] });
   const note = mark("c31");
