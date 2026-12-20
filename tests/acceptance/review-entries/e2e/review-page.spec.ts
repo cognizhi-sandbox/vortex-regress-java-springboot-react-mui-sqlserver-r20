@@ -110,7 +110,11 @@ test("[CGNZ97-C-0015] the chart on the review page shows 7 hours for a date with
   await openReview(page);
   const chart = page.getByTestId("daily-totals-chart");
   await expect(chart).toBeVisible();
-  await expect(chart).toContainText("7");
+  // The chart marks each date's total: data-testid="daily-total", data-date and data-hours
+  // (the same data-date convention as holiday-marker). A single point for the date reads 7.
+  const point = chart.locator('[data-testid="daily-total"][data-date="2026-12-03"]');
+  await expect(point).toHaveCount(1);
+  await expect(point).toHaveAttribute("data-hours", "7");
 });
 
 // case: CGNZ97-C-0016@v1

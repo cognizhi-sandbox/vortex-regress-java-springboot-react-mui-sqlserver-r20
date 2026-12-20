@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { existsSync, readFileSync } from "node:fs";
 import type { Server } from "node:http";
+import { resolve } from "node:path";
 
 import { auth, newUser, startHolidays, startProvider, stop, token } from "../support";
 
@@ -17,6 +19,23 @@ test.beforeEach(() => {
   holidays.requests.length = 0;
   holidays.mode.value = "ok";
 });
+
+// The configured default country: app.default-country, read from the profiles the acceptance run
+// starts with (application, throwaway, acceptance; a later file wins), as the application reads it.
+function configuredDefaultCountry(): string | undefined {
+  let value: string | undefined;
+  for (const f of [
+    "backend/src/main/resources/application.properties",
+    "backend/src/main/resources/application-throwaway.properties",
+    "backend/src/test/resources/application-acceptance.properties",
+  ]) {
+    const path = resolve(f);
+    if (!existsSync(path)) continue;
+    const m = /^\s*app\.default-country\s*[=:]\s*(\S+)\s*$/m.exec(readFileSync(path, "utf8"));
+    if (m) value = m[1];
+  }
+  return value;
+}
 
 const requestHolidays = (request: import("@playwright/test").APIRequestContext, t: string) =>
   request.get("/api/entries/daily-totals", { headers: auth(t) });
@@ -41,6 +60,9 @@ test("[CGNZ97-C-0020] a token without the country claim makes the Holidays reque
   const res = await requestHolidays(request, token({ sub: newUser("nc"), roles: ["Reader"] }));
   expect(res.status()).toBe(200);
   expect(holidays.requests.length).toBeGreaterThan(0);
-  // app.default-country is the project's setting; the request must carry a two-letter code.
-  expect(holidays.requests[0]).toMatch(/^\/api\/v3\/PublicHolidays\/\d{4}\/[A-Z]{2}$/);
+  const configured = configuredDefaultCountry();
+  expect(configured, "app.default-country must be configured").toMatch(/^[A-Za-z]{2}$/);
+  expect(holidays.requests[0]).toMatch(
+    new RegExp(`^/api/v3/PublicHolidays/\\d{4}/${configured!.toUpperCase()}$`),
+  );
 });
