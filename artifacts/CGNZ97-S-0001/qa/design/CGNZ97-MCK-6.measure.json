@@ -1,0 +1,66 @@
+{
+  "key": "CGNZ97-MCK-6",
+  "mockup": "artifacts/CGNZ97-S-0001/design/mobile-empty-state-mobile.html",
+  "url": "http://localhost:5190/review-entries",
+  "width": 390,
+  "at": "2026-12-20T04:21:44.306Z",
+  "pixelDifference": 0.0456,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "button at 314,6"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "box",
+      "mockup": "337x28",
+      "built": "358x28"
+    },
+    {
+      "kind": "style",
+      "text": "Your time entries, newest first, and your hours per day.",
+      "prop": "box",
+      "mockup": "337x20",
+      "built": "358x20"
+    },
+    {
+      "kind": "style",
+      "text": "No time entries yet",
+      "prop": "position",
+      "mockup": "129,277",
+      "built": "129,286"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 93,807"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 276,807"
+    },
+    {
+      "kind": "extra",
+      "text": "Account menu",
+      "built": "button at 334,8"
+    }
+  ]
+}

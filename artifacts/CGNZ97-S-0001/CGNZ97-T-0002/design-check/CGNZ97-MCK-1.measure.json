@@ -1,0 +1,90 @@
+{
+  "key": "CGNZ97-MCK-1",
+  "mockup": "artifacts/CGNZ97-S-0001/design/default-landing-page.html",
+  "url": "http://localhost:5190/",
+  "width": 1440,
+  "at": "2026-12-20T04:14:28.247Z",
+  "pixelDifference": 0.0304,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "span at 1105,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Raman",
+      "mockup": "div at 1147,20"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 1227,17"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at 1308,10"
+    },
+    {
+      "kind": "missing",
+      "text": "Welcome, Priya",
+      "mockup": "h1 at 272,80"
+    },
+    {
+      "kind": "style",
+      "text": "Record the hours you work and review them in one place.",
+      "prop": "box",
+      "mockup": "915x20",
+      "built": "1104x20"
+    },
+    {
+      "kind": "missing",
+      "text": "Switch to Everyone’s entries and lock finished weeks",
+      "mockup": "span at 933,331"
+    },
+    {
+      "kind": "style",
+      "text": "Weeks run Monday to Sunday",
+      "prop": "position",
+      "mockup": "319,444",
+      "built": "319,396"
+    },
+    {
+      "kind": "style",
+      "text": "You can change the hours and note of your own entries until an Admin locks that week. After that, nobody can add or change entries dated in it.",
+      "prop": "position",
+      "mockup": "319,467",
+      "built": "319,418"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 353,869"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1372,869"
+    },
+    {
+      "kind": "extra",
+      "text": "Welcome",
+      "built": "h1 at 272,81"
+    }
+  ]
+}

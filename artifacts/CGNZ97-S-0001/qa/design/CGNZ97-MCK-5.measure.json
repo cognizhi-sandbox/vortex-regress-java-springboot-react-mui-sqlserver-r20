@@ -1,0 +1,54 @@
+{
+  "key": "CGNZ97-MCK-5",
+  "mockup": "artifacts/CGNZ97-S-0001/design/default-empty-state.html",
+  "url": "http://localhost:5190/review-entries",
+  "width": 1440,
+  "at": "2026-12-20T04:21:42.506Z",
+  "pixelDifference": 0.017,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "span at 1105,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Raman",
+      "mockup": "div at 1147,20"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 1227,17"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at 1308,10"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 353,869"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1372,869"
+    }
+  ]
+}

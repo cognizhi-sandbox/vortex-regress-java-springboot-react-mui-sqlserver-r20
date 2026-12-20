@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landing page</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#1E5AA8;--pl:#E8F0FB;--pd:#163F78;--s:#00796B;--sl:#E0F2F1;--info:#0277BD;--infol:#E1F5FE;
+--t1:#1C2430;--t2:#5A6473;--div:#E3E7ED;--bg:#F6F8FB;--paper:#fff;--r:8px;
+--sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono','Cascadia Mono',Consolas,monospace}
+html,body{height:100%}
+body{font-family:var(--sans);font-size:14px;color:var(--t1);background:var(--bg);line-height:1.45}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+header.top{display:flex;align-items:center;gap:12px;background:var(--paper);border-bottom:1px solid var(--div)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;cursor:pointer}
+.logo{width:28px;height:28px;border-radius:7px;background:var(--p);display:grid;place-items:center;color:#fff}
+.spacer{flex:1}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--sl);color:var(--s);display:grid;place-items:center;font-weight:600;font-size:12px}
+.uname{font-weight:600;font-size:13px;line-height:1.2}
+.badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-role{background:var(--pl);color:var(--pd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:var(--r);font-weight:600;font-size:14px;border:1px solid transparent;transition:background .15s,box-shadow .15s}
+.btn-p{background:var(--p);color:#fff}.btn-p:hover{background:var(--pd)}
+main{overflow:auto;display:flex;flex-direction:column}
+.content{padding:24px 32px;flex:1;width:100%}
+.ph{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px}
+.ph h1{font-size:24px;font-weight:600;line-height:1.25}
+.ph p{color:var(--t2);margin-top:4px}
+.card{background:var(--paper);border:1px solid var(--div);border-radius:var(--r);padding:16px;transition:box-shadow .15s,border-color .15s}
+a.card:hover,.card.link:hover{box-shadow:0 4px 16px rgba(28,36,48,.08);border-color:#cfd6e0}
+footer.foot{font-size:12px;color:var(--t2);display:flex}
+.mono{font-family:var(--mono)}
+.icon-tile{width:40px;height:40px;border-radius:var(--r);display:grid;place-items:center}
+.m{display:flex;flex-direction:column;height:100vh}
+.m header.top{padding:0 12px 0 16px;height:56px;flex:none}
+.m main{flex:1}
+.m .content{padding:16px}
+.m .ph{margin-bottom:16px;flex-direction:column;gap:12px}
+.m .ph h1{font-size:22px}
+.m .btn{height:44px}
+.m footer.foot{padding:12px 16px;flex-wrap:wrap;gap:4px 12px}
+.bnav{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);border-top:1px solid var(--div);height:64px;padding-bottom:4px}
+.bn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:500;color:var(--t2);cursor:pointer}
+.bn .pill{width:56px;height:28px;border-radius:14px;display:grid;place-items:center}
+.bn.on{color:var(--pd);font-weight:600}.bn.on .pill{background:var(--pl);color:var(--p)}
+.iconbtn{height:44px;background:none;border:none}
+.iconbtn:hover{background:var(--bg)}
+.menu{position:absolute;right:12px;top:52px;width:240px;background:var(--paper);border:1px solid var(--div);border-radius:var(--r);box-shadow:0 8px 24px rgba(28,36,48,.12);padding:8px;display:none;z-index:5}
+.menu.open{display:block}
+.menu .mi{display:flex;align-items:center;gap:10px;height:44px;padding:0 10px;border-radius:6px;cursor:pointer}
+.menu .mi:hover{background:var(--bg)}
+</style></head><body><div class="m"><header class="top" style="position:relative"><div class="brand" data-goto="Landing page · Mobile"><span class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>Time entries</div><div class="spacer"></div>
+<button class="iconbtn" aria-label="Account menu" aria-expanded="false" id="ub" style="padding:0 4px;border-radius:22px;display:flex;gap:2px;align-items:center"><span class="avatar">PR</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="menu" id="um" role="menu"><div style="padding:8px 10px 10px;border-bottom:1px solid var(--div);margin-bottom:4px"><div class="uname">Priya Raman</div><span class="badge b-role" style="margin-top:6px"><span class="dot"></span>Admin</span></div>
+<a class="mi" role="menuitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a><a class="mi" role="menuitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></svg>Sign out</a></div></header><main><div class="content"><div class="ph"><div style="flex:1"><h1>Welcome, Priya</h1><p>Record the hours you work and review them in one place.</p></div><a class="btn btn-p" style="width:100%"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Record a time entry</a></div><div style="display:grid;grid-template-columns:1fr;gap:12px"><a class="card link" style="display:flex;flex-direction:column;gap:12px;padding:16px;cursor:pointer">
+<div style="display:flex;align-items:center;gap:12px"><span class="icon-tile" style="background:var(--pl);color:var(--p)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><h2 style="font-size:16px;font-weight:600">Record a time entry</h2></div>
+<p style="color:var(--t2)">Log the hours you worked on a date, with a short note.</p><ul style="list-style:none;display:flex;flex-direction:column;gap:6px"><li style="display:flex;gap:8px;align-items:flex-start"><span style="width:6px;height:6px;border-radius:50%;background:#9AA4B2;margin-top:7px;flex:none"></span><span>Date, hours and a note, then Save</span></li><li style="display:flex;gap:8px;align-items:flex-start"><span style="width:6px;height:6px;border-radius:50%;background:#9AA4B2;margin-top:7px;flex:none"></span><span>Hours above 0 and up to 24; no future dates</span></li></ul>
+<span style="margin-top:auto;display:inline-flex;align-items:center;gap:6px;color:var(--p);font-weight:600">Record a time entry<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card link" style="display:flex;flex-direction:column;gap:12px;padding:16px;cursor:pointer">
+<div style="display:flex;align-items:center;gap:12px"><span class="icon-tile" style="background:var(--sl);color:var(--s)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></span><h2 style="font-size:16px;font-weight:600">Review entries</h2></div>
+<p style="color:var(--t2)">See your entries newest first and your total hours per day.</p><ul style="list-style:none;display:flex;flex-direction:column;gap:6px"><li style="display:flex;gap:8px;align-items:flex-start"><span style="width:6px;height:6px;border-radius:50%;background:#9AA4B2;margin-top:7px;flex:none"></span><span>Sortable table of your entries</span></li><li style="display:flex;gap:8px;align-items:flex-start"><span style="width:6px;height:6px;border-radius:50%;background:#9AA4B2;margin-top:7px;flex:none"></span><span>Chart of hours per day, with public holidays marked</span></li></ul><div style="display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--bg);border-radius:6px;font-size:13px"><span class="badge b-role" style="height:20px"><span class="dot"></span>Admin</span><span style="color:var(--t2)">Switch to Everyone&rsquo;s entries and lock finished weeks</span></div>
+<span style="margin-top:auto;display:inline-flex;align-items:center;gap:6px;color:var(--p);font-weight:600">Review entries<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div><div class="card" style="display:flex;gap:12px;align-items:flex-start;margin-top:12px;background:var(--infol);border-color:#BFE3F7">
+<span style="color:var(--info);margin-top:1px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><div><div style="font-weight:600">Weeks run Monday to Sunday</div><p style="color:var(--t1);margin-top:2px">You can change the hours and note of your own entries until an Admin locks that week. After that, nobody can add or change entries dated in it.</p></div></div></div><footer class="foot"><span>Time entries</span><span>Signed in with Microsoft Entra ID</span><span class="mono">v1.0.0</span></footer></main><nav class="bnav" aria-label="Main"><a class="bn on" aria-current=page data-goto="Landing page · Mobile"><span class="pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a><a class="bn"><span class="pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>Record</a><a class="bn"><span class="pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></span>Review</a></nav></div><script>var b=document.getElementById('ub'),m=document.getElementById('um');if(b){b.onclick=function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)};document.onclick=function(){m.classList.remove('open');b.setAttribute('aria-expanded','false')}}</script></body></html>

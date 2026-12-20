@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Site shell</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#1E5AA8;--pl:#E8F0FB;--pd:#163F78;--s:#00796B;--sl:#E0F2F1;
+--t1:#1C2430;--t2:#5A6473;--div:#E3E7ED;--bg:#F6F8FB;--paper:#fff;--r:8px;
+--sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono','Cascadia Mono',Consolas,monospace}
+html,body{height:100%}
+body{font-family:var(--sans);font-size:14px;color:var(--t1);background:var(--bg);line-height:1.45}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.app{display:grid;grid-template-columns:240px 1fr;grid-template-rows:56px 1fr;height:100vh}
+header.top{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:0 24px 0 16px;background:var(--paper);border-bottom:1px solid var(--div)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;width:208px;cursor:pointer}
+.logo{width:28px;height:28px;border-radius:7px;background:var(--p);display:grid;place-items:center;color:#fff}
+.spacer{flex:1}
+.user{display:flex;align-items:center;gap:10px}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--sl);color:var(--s);display:grid;place-items:center;font-weight:600;font-size:12px}
+.uname{font-weight:600;font-size:13px;line-height:1.2}
+.badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-role{background:var(--pl);color:var(--pd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:var(--r);font-weight:600;font-size:14px;border:1px solid transparent;transition:background .15s,box-shadow .15s}
+.btn-p{background:var(--p);color:#fff}.btn-p:hover{background:var(--pd)}
+.btn-g{background:transparent;color:var(--t2)}.btn-g:hover{background:var(--bg);color:var(--t1)}
+nav.rail{background:var(--paper);border-right:1px solid var(--div);padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.grp{font-size:12px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.04em;padding:8px 12px 6px}
+.ni{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:var(--r);color:var(--t1);font-weight:500;cursor:pointer}
+.ni svg{color:var(--t2);flex:none}
+.ni:hover{background:var(--bg)}
+.ni.on{background:var(--pl);color:var(--pd);font-weight:600}.ni.on svg{color:var(--p)}
+.rail .bottom{margin-top:auto;border-top:1px solid var(--div);padding-top:8px}
+main{overflow:auto;display:flex;flex-direction:column}
+.content{padding:24px 32px;flex:1;width:100%;max-width:1168px}
+.crumbs{font-size:12px;color:var(--t2);margin-bottom:8px;display:flex;gap:6px}
+.crumbs a:hover{color:var(--p);text-decoration:underline}
+.ph{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px}
+.ph h1{font-size:24px;font-weight:600;line-height:1.25}
+.ph p{color:var(--t2);margin-top:4px}
+.card{background:var(--paper);border:1px solid var(--div);border-radius:var(--r);padding:16px}
+footer.foot{border-top:1px solid var(--div);padding:14px 32px;font-size:12px;color:var(--t2);display:flex;gap:16px;background:var(--paper)}
+.mono{font-family:var(--mono)}
+.sk{background:linear-gradient(90deg,#EDF0F4 0%,#F6F8FB 50%,#EDF0F4 100%);background-size:200% 100%;border-radius:6px;animation:sh 1.4s linear infinite}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.row{display:grid;grid-template-columns:120px 80px 1fr 120px;gap:24px;align-items:center;height:40px;border-top:1px solid var(--div);padding:0 16px}
+.row .sk{height:10px}
+</style></head><body><div class="app"><header class="top"><div class="brand" data-goto="Landing page"><span class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>Time entries</div><div class="spacer"></div>
+<div class="user"><span class="avatar" aria-hidden="true">PR</span><div><div class="uname">Priya Raman</div></div><span class="badge b-role"><span class="dot"></span>Admin</span>
+<button class="btn btn-g" style="margin-left:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></svg>Sign out</button></div></header><nav class="rail" aria-label="Main"><div class="grp">Workspace</div><a class="ni" data-goto="Landing page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span>Record a time entry</span></a><a class="ni on" aria-current=page><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg><span>Review entries</span></a>
+<div class="bottom"><a class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Account</span></a></div></nav><main><div class="content"><div class="crumbs"><a data-goto="Landing page">Home</a><span>/</span><span>Review entries</span></div><div class="ph"><div style="flex:1"><h1>Review entries</h1><p>Your time entries, newest first, and your hours per day.</p></div><a class="btn btn-p"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Record a time entry</a></div><div role="status" aria-live="polite" aria-label="Loading your entries"><div class="card" style="margin-bottom:16px"><div class="sk" style="height:12px;width:140px;margin-bottom:16px"></div><div style="display:flex;align-items:flex-end;gap:14px;height:160px"><div class="sk" style="flex:1;height:55%"></div><div class="sk" style="flex:1;height:80%"></div><div class="sk" style="flex:1;height:40%"></div><div class="sk" style="flex:1;height:95%"></div><div class="sk" style="flex:1;height:70%"></div><div class="sk" style="flex:1;height:30%"></div><div class="sk" style="flex:1;height:60%"></div><div class="sk" style="flex:1;height:85%"></div><div class="sk" style="flex:1;height:50%"></div><div class="sk" style="flex:1;height:75%"></div><div class="sk" style="flex:1;height:90%"></div><div class="sk" style="flex:1;height:45%"></div><div class="sk" style="flex:1;height:65%"></div><div class="sk" style="flex:1;height:35%"></div></div></div><div class="card" style="padding:0;overflow:hidden"><div style="height:40px;display:flex;align-items:center;padding:0 16px;gap:10px;color:var(--t2);font-size:12px;font-weight:600"><span class="sk" style="width:14px;height:14px;border-radius:50%"></span>Loading your entries…</div><div class="row"><div class="sk"></div><div class="sk" style="width:60%"></div><div class="sk" style="width:72%"></div><div class="sk" style="width:70%"></div></div><div class="row"><div class="sk"></div><div class="sk" style="width:60%"></div><div class="sk" style="width:48%"></div><div class="sk" style="width:70%"></div></div><div class="row"><div class="sk"></div><div class="sk" style="width:60%"></div><div class="sk" style="width:85%"></div><div class="sk" style="width:70%"></div></div><div class="row"><div class="sk"></div><div class="sk" style="width:60%"></div><div class="sk" style="width:60%"></div><div class="sk" style="width:70%"></div></div><div class="row"><div class="sk"></div><div class="sk" style="width:60%"></div><div class="sk" style="width:40%"></div><div class="sk" style="width:70%"></div></div><div class="row"><div class="sk"></div><div class="sk" style="width:60%"></div><div class="sk" style="width:66%"></div><div class="sk" style="width:70%"></div></div><div class="row"><div class="sk"></div><div class="sk" style="width:60%"></div><div class="sk" style="width:55%"></div><div class="sk" style="width:70%"></div></div></div></div></div><footer class="foot"><span>Time entries</span><span>Signed in with Microsoft Entra ID</span><span class="spacer"></span><span class="mono">v1.0.0</span></footer></main></div></body></html>

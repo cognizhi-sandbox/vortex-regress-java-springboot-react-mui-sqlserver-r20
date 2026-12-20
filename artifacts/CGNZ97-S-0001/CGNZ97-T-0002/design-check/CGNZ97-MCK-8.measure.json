@@ -1,0 +1,86 @@
+{
+  "key": "CGNZ97-MCK-8",
+  "mockup": "artifacts/CGNZ97-S-0001/design/mobile-error-state-mobile.html",
+  "url": "http://localhost:5190/review-entries",
+  "width": 390,
+  "at": "2026-12-20T04:14:38.369Z",
+  "pixelDifference": 0.065,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "button at 314,6"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "box",
+      "mockup": "337x28",
+      "built": "358x28"
+    },
+    {
+      "kind": "style",
+      "text": "Your time entries, newest first, and your hours per day.",
+      "prop": "box",
+      "mockup": "337x20",
+      "built": "358x20"
+    },
+    {
+      "kind": "style",
+      "text": "We couldn't load your entries",
+      "prop": "position",
+      "mockup": "93,333",
+      "built": "93,342"
+    },
+    {
+      "kind": "missing",
+      "text": "Try again",
+      "mockup": "button at 37,423"
+    },
+    {
+      "kind": "missing",
+      "text": "Reference req_7f3a9c21e4b0 — quote it if you contact support.",
+      "mockup": "p at 37,539"
+    },
+    {
+      "kind": "missing",
+      "text": "req_7f3a9c21e4b0",
+      "mockup": "span at 109,539"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 93,751"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 276,751"
+    },
+    {
+      "kind": "extra",
+      "text": "Account menu",
+      "built": "button at 334,8"
+    },
+    {
+      "kind": "extra",
+      "text": "Retry",
+      "built": "button at 37,426"
+    }
+  ]
+}
