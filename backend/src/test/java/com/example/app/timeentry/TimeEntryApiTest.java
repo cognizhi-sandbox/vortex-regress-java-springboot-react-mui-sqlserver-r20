@@ -99,7 +99,7 @@ class TimeEntryApiTest {
     var res = save(sub, body(date, hours, note)).exchange();
     assertThat(res).hasStatus(201);
     return ((Number)
-            com.jayway.jsonpath.JsonPath.read(res.getResponse().getContentAsString(), "$.id"))
+            com.jayway.jsonpath.JsonPath.read(res.getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8), "$.id"))
         .longValue();
   }
 
@@ -288,7 +288,7 @@ class TimeEntryApiTest {
     jdbc.update("INSERT INTO locked_week (week_start) VALUES ('2026-10-12')");
     var res = save("reader-38", body("2026-10-14", 2, "c38")).exchange();
     assertThat(res).hasStatus(409);
-    assertThat(res.getResponse().getContentAsString()).containsIgnoringCase("locked");
+    assertThat(res.getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8)).containsIgnoringCase("locked");
     assertThat(count("c38")).isZero();
   }
 
