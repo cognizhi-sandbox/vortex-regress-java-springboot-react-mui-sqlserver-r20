@@ -1,8 +1,9 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AppShell } from "./AppShell";
+import { primaryAreas } from "./primaryAreas";
 
 const signIn = vi.hoisted(() => ({
   state: {
@@ -24,6 +25,36 @@ function shell() {
 }
 
 describe("AppShell", () => {
+  beforeEach(() => {
+    // A wide window, so the navigation rail is the permanent one.
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn((query: string) => ({
+        matches: true,
+        media: query,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      })),
+    );
+  });
+
+  it("[CGNZ97-C-0005] wraps routed page content in the header, navigation and footer", () => {
+    shell();
+    expect(screen.getByRole("banner")).toBeDefined();
+    expect(screen.getByRole("navigation")).toBeDefined();
+    expect(screen.getByRole("contentinfo")).toBeDefined();
+    expect(within(screen.getByRole("main")).getByText("Home page")).toBeDefined();
+  });
+
+  it("[CGNZ97-C-0003] lists Home and every primary area in the navigation", () => {
+    shell();
+    const nav = within(screen.getByRole("navigation"));
+    expect(nav.getByRole("link", { name: "Home" }).getAttribute("href")).toBe("/");
+    for (const area of primaryAreas) {
+      expect(nav.getByRole("link", { name: area.label }).getAttribute("href")).toBe(area.path);
+    }
+  });
+
   it("offers the provider when there is no session", async () => {
     signIn.state = { ...signIn.state, enabled: true, isSignedIn: false, isLoading: false };
     shell();

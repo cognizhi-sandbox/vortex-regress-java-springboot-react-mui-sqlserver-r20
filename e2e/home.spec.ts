@@ -1,11 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-test("the home page greets the world and shows the first user from the database", async ({
+test("[CGNZ97-C-0001] the root URL shows the landing page linking to every primary area", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Hello, world" })).toBeVisible();
-  await expect(page.getByText("Ada Lovelace")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  const main = page.getByRole("main");
+  await expect(main.getByRole("link", { name: "Record a time entry" })).toBeVisible();
+  await expect(main.getByRole("link", { name: "Review entries" })).toBeVisible();
 });
 
 test("the API reads a user through the frontend's /api", async ({ request }) => {
