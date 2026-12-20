@@ -56,7 +56,7 @@ describe("App routes", () => {
         : { content: [], page: 0, size: 20, totalElements: 0 },
     );
     const main = within(await screen.findByRole("main"));
-    expect(main.getByRole("heading", { level: 1 }).textContent).toBe("Review entries");
+    expect((await main.findByRole("heading", { level: 1 })).textContent).toBe("Review entries");
     expect(await screen.findByTestId("empty-frame")).toBeDefined();
   });
 
