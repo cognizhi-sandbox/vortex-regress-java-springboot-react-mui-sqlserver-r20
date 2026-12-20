@@ -203,9 +203,11 @@ class ReviewEntriesApiTest {
     saved(reader("r14"), "2026-09-02", 2, "c14-two");
     saved(reader("r14"), "2026-09-03", 8, "c14-eight");
     MvcTestResult asc = mvc.get().uri("/api/entries?sort=hours,asc").with(reader("r14")).exchange();
+    assertThat(asc).hasStatusOk();
     assertThat(JsonPath.<List<String>>read(text(asc), "$.content[*].note"))
         .containsExactly("c14-two", "c14-five", "c14-eight");
     MvcTestResult desc = mvc.get().uri("/api/entries?sort=hours,desc").with(reader("r14")).exchange();
+    assertThat(desc).hasStatusOk();
     assertThat(JsonPath.<List<String>>read(text(desc), "$.content[*].note"))
         .containsExactly("c14-eight", "c14-five", "c14-two");
     assertThat(mvc.get().uri("/api/entries?sort=note,asc").with(reader("r14"))).hasStatus(400);
