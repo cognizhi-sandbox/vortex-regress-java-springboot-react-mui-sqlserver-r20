@@ -1,0 +1,176 @@
+{
+  "key": "CGNZ97-MCK-12",
+  "mockup": "artifacts/CGNZ97-S-0002/design/mobile-record-a-time-entry-browser-validation-e.html",
+  "url": "http://localhost:5174/record-time-entry",
+  "width": 390,
+  "at": "2026-12-20T05:29:56.912Z",
+  "pixelDifference": 0.1336,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "color",
+      "mockup": "rgb(0, 0, 0)",
+      "built": "rgba(0, 0, 0, 0.54)"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "radius",
+      "mockup": "22px",
+      "built": "50%"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "box",
+      "mockup": "64x44",
+      "built": "40x40"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "position",
+      "mockup": "314,6",
+      "built": "334,8"
+    },
+    {
+      "kind": "style",
+      "text": "Fix 2 fields before saving",
+      "prop": "box",
+      "mockup": "165x20",
+      "built": "258x21"
+    },
+    {
+      "kind": "style",
+      "text": "Nothing has been sent yet.",
+      "prop": "box",
+      "mockup": "165x20",
+      "built": "258x20"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "position",
+      "mockup": "33,245",
+      "built": "33,255"
+    },
+    {
+      "kind": "missing",
+      "text": "2026-12-23",
+      "mockup": "input at 72,278"
+    },
+    {
+      "kind": "style",
+      "text": "Date can’t be in the future. Pick today or an earlier date.",
+      "prop": "position",
+      "mockup": "33,319",
+      "built": "33,329"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "33,352",
+      "built": "33,363"
+    },
+    {
+      "kind": "style",
+      "text": "25",
+      "prop": "position",
+      "mockup": "72,386",
+      "built": "71,397"
+    },
+    {
+      "kind": "style",
+      "text": "Hours must be more than 0 and at most 24.",
+      "prop": "position",
+      "mockup": "33,426",
+      "built": "33,437"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "position",
+      "mockup": "33,459",
+      "built": "33,471"
+    },
+    {
+      "kind": "missing",
+      "text": "Release planning workshop",
+      "mockup": "textarea at 46,493"
+    },
+    {
+      "kind": "style",
+      "text": "A short note about the work. Extra spaces are tidied when it is saved.",
+      "prop": "position",
+      "mockup": "33,582",
+      "built": "33,593"
+    },
+    {
+      "kind": "style",
+      "text": "Save",
+      "prop": "position",
+      "mockup": "33,646",
+      "built": "33,658"
+    },
+    {
+      "kind": "style",
+      "text": "Fix the highlighted fields, then Save.",
+      "prop": "position",
+      "mockup": "33,702",
+      "built": "33,714"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "93,762",
+      "built": "93,774"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 338,762"
+    },
+    {
+      "kind": "extra",
+      "text": "2026-12-31",
+      "built": "input at 71,288"
+    },
+    {
+      "kind": "extra",
+      "text": "Quarterly report: reconciled the November figures with finance",
+      "built": "textarea at 45,505"
+    }
+  ]
+}

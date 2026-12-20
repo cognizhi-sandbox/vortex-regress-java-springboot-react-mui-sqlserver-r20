@@ -1,0 +1,147 @@
+{
+  "key": "CGNZ97-MCK-14",
+  "mockup": "artifacts/CGNZ97-S-0002/design/mobile-record-a-time-entry-refused-by-the-serve.html",
+  "url": "http://localhost:5174/record-time-entry",
+  "width": 390,
+  "at": "2026-12-20T05:30:02.429Z",
+  "pixelDifference": 0.1221,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "color",
+      "mockup": "rgb(0, 0, 0)",
+      "built": "rgba(0, 0, 0, 0.54)"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "radius",
+      "mockup": "22px",
+      "built": "50%"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "box",
+      "mockup": "64x44",
+      "built": "40x40"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "position",
+      "mockup": "314,6",
+      "built": "334,8"
+    },
+    {
+      "kind": "missing",
+      "text": "The week of Mon 7 Dec to Sun 13 Dec 2026 is locked, so nobody can add or change entries dated in it. Choose a date in an unlocked week, or ask an Admin.",
+      "mockup": "div at 80,216"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "position",
+      "mockup": "33,327",
+      "built": "33,316"
+    },
+    {
+      "kind": "missing",
+      "text": "2026-12-09",
+      "mockup": "input at 72,359"
+    },
+    {
+      "kind": "style",
+      "text": "This date is in a locked week.",
+      "prop": "position",
+      "mockup": "33,400",
+      "built": "33,390"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "33,433",
+      "built": "33,424"
+    },
+    {
+      "kind": "missing",
+      "text": "6",
+      "mockup": "input at 72,467"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0, up to 24. Decimals allowed, e.g. 7.5.",
+      "prop": "position",
+      "mockup": "33,507",
+      "built": "33,498"
+    },
+    {
+      "kind": "missing",
+      "text": "Client workshop prep and follow-up notes",
+      "mockup": "textarea at 46,575"
+    },
+    {
+      "kind": "style",
+      "text": "A short note about the work. Extra spaces are tidied when it is saved.",
+      "prop": "position",
+      "mockup": "33,664",
+      "built": "33,654"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 338,843"
+    },
+    {
+      "kind": "extra",
+      "text": "That week is locked. No entry dated in it can be added or changed. Choose a date in an unlocked week, or ask an Admin.",
+      "built": "div at 84,223"
+    },
+    {
+      "kind": "extra",
+      "text": "2026-12-18",
+      "built": "input at 71,349"
+    },
+    {
+      "kind": "extra",
+      "text": "7.5",
+      "built": "input at 71,458"
+    },
+    {
+      "kind": "extra",
+      "text": "Quarterly report: reconciled the November figures with finance",
+      "built": "textarea at 45,566"
+    }
+  ]
+}

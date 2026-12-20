@@ -1,0 +1,145 @@
+{
+  "key": "CGNZ97-MCK-16",
+  "mockup": "artifacts/CGNZ97-S-0002/design/mobile-record-a-time-entry-saved-confirmation-m.html",
+  "url": "http://localhost:5174/record-time-entry",
+  "width": 390,
+  "at": "2026-12-20T05:30:07.911Z",
+  "pixelDifference": 0.1662,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "color",
+      "mockup": "rgb(0, 0, 0)",
+      "built": "rgba(0, 0, 0, 0.54)"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "radius",
+      "mockup": "22px",
+      "built": "50%"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "box",
+      "mockup": "64x44",
+      "built": "40x40"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "position",
+      "mockup": "314,6",
+      "built": "334,8"
+    },
+    {
+      "kind": "style",
+      "text": "Saved entry",
+      "prop": "position",
+      "mockup": "33,266",
+      "built": "33,275"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 18 Dec 2026",
+      "prop": "position",
+      "mockup": "145,303",
+      "built": "129,308"
+    },
+    {
+      "kind": "style",
+      "text": "7.5 hours",
+      "prop": "position",
+      "mockup": "145,333",
+      "built": "129,338"
+    },
+    {
+      "kind": "style",
+      "text": "7.5",
+      "prop": "position",
+      "mockup": "145,334",
+      "built": "129,339"
+    },
+    {
+      "kind": "style",
+      "text": "Quarterly report: reconciled the November figures with finance",
+      "prop": "position",
+      "mockup": "145,363",
+      "built": "129,368"
+    },
+    {
+      "kind": "style",
+      "text": "Saved",
+      "prop": "position",
+      "mockup": "145,414",
+      "built": "129,418"
+    },
+    {
+      "kind": "style",
+      "text": "You can change the hours and note of this entry until its week is locked.",
+      "prop": "position",
+      "mockup": "33,448",
+      "built": "33,469"
+    },
+    {
+      "kind": "style",
+      "text": "Record another entry",
+      "prop": "background",
+      "mockup": "rgb(30, 90, 168)",
+      "built": "rgb(22, 63, 120)"
+    },
+    {
+      "kind": "style",
+      "text": "Record another entry",
+      "prop": "position",
+      "mockup": "33,499",
+      "built": "33,573"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "position",
+      "mockup": "33,551",
+      "built": "33,517"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 338,751"
+    }
+  ]
+}

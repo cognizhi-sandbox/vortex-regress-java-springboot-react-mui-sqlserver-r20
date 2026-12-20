@@ -1,0 +1,114 @@
+{
+  "key": "CGNZ97-MCK-13",
+  "mockup": "artifacts/CGNZ97-S-0002/design/default-record-a-time-entry-refused-by-the-serve.html",
+  "url": "http://localhost:5174/record-time-entry",
+  "width": 1440,
+  "at": "2026-12-20T05:29:59.665Z",
+  "pixelDifference": 0.0416,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "position",
+      "mockup": "1105,12",
+      "built": "1170,12"
+    },
+    {
+      "kind": "style",
+      "text": "Priya Raman",
+      "prop": "position",
+      "mockup": "1147,20",
+      "built": "1212,18"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 1227,17"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "108x36",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1308,10",
+      "built": "1358,10"
+    },
+    {
+      "kind": "missing",
+      "text": "The week of Mon 7 Dec to Sun 13 Dec 2026 is locked, so nobody can add or change entries dated in it. Choose a date in an unlocked week, or ask an Admin.",
+      "mockup": "div at 340,215"
+    },
+    {
+      "kind": "missing",
+      "text": "2026-12-09",
+      "mockup": "input at 332,320"
+    },
+    {
+      "kind": "missing",
+      "text": "6",
+      "mockup": "input at 699,321"
+    },
+    {
+      "kind": "missing",
+      "text": "Client workshop prep and follow-up notes",
+      "mockup": "textarea at 306,425"
+    },
+    {
+      "kind": "style",
+      "text": "Your Date, Hours and Note are kept so you can try again.",
+      "prop": "box",
+      "mockup": "300x17",
+      "built": "624x18"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1372,869"
+    },
+    {
+      "kind": "extra",
+      "text": "Reader",
+      "built": "span at 1293,19"
+    },
+    {
+      "kind": "extra",
+      "text": "That week is locked. No entry dated in it can be added or changed. Choose a date in an unlocked week, or ask an Admin.",
+      "built": "div at 344,216"
+    },
+    {
+      "kind": "extra",
+      "text": "2026-12-18",
+      "built": "input at 331,322"
+    },
+    {
+      "kind": "extra",
+      "text": "7.5",
+      "built": "input at 698,323"
+    },
+    {
+      "kind": "extra",
+      "text": "Quarterly report: reconciled the November figures with finance",
+      "built": "textarea at 305,427"
+    }
+  ]
+}
