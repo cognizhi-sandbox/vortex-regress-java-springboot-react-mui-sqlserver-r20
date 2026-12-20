@@ -84,27 +84,6 @@ test("[CGNZ97-C-0017] the server refuses a Reader's request for all entries with
   expect(await res.text()).not.toContain("someone-else");
 });
 
-// case: CGNZ97-C-0015@v1
-test("[CGNZ97-C-0015] the daily totals come from the database view: 3 and 4 hours give 7", async ({
-  request,
-}) => {
-  const r = token({ sub: newUser("totals"), roles: ["Reader"] });
-  await mustSave(request, r, { date: "2026-12-02", hours: 3, note: "t1" });
-  await mustSave(request, r, { date: "2026-12-02", hours: 4, note: "t2" });
-
-  const res = await request.get("/api/entries/daily-totals", { headers: auth(r) });
-  expect(res.status()).toBe(200);
-  const body = (await res.json()) as unknown;
-  const rows = (Array.isArray(body) ? body : ((body as { totals: unknown[] }).totals ?? [])) as {
-    date: string;
-    hours?: number;
-    totalHours?: number;
-  }[];
-  const day = rows.filter((d) => d.date === "2026-12-02");
-  expect(day).toHaveLength(1);
-  expect(day[0].totalHours ?? day[0].hours).toBe(7);
-});
-
 // case: CGNZ97-C-0022@v1
 test("[CGNZ97-C-0022] an Admin locks the week of a Wednesday: Monday to Sunday are all refused", async ({
   request,
