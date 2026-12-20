@@ -1,0 +1,72 @@
+{
+  "key": "CGNZ97-MCK-10",
+  "mockup": "artifacts/CGNZ97-S-0002/design/mobile-record-a-time-entry-form-mobile.html",
+  "url": "http://localhost:5199/record-time-entry?state=filled",
+  "width": 390,
+  "at": "2026-12-20T05:01:47.563Z",
+  "pixelDifference": 0.0879,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "color",
+      "mockup": "rgb(0, 0, 0)",
+      "built": "rgba(0, 0, 0, 0.54)"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "radius",
+      "mockup": "22px",
+      "built": "50%"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "box",
+      "mockup": "64x44",
+      "built": "40x40"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "position",
+      "mockup": "314,6",
+      "built": "334,8"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 338,807"
+    }
+  ]
+}

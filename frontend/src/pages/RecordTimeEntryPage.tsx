@@ -101,6 +101,10 @@ function Field({
 const inputSx = {
   height: { xs: 44, md: 40 },
   borderRadius: 1,
+  px: 1.5,
+  gap: 1,
+  "& .MuiOutlinedInput-input": { p: 0, height: "auto" },
+  "& .MuiInputAdornment-root": { m: 0 },
   bgcolor: "background.paper",
   fontSize: { xs: 16, md: 14 },
   "& .MuiOutlinedInput-notchedOutline": { borderColor: "#C9D1DC" },
@@ -486,7 +490,13 @@ function EntryFormCard({ onSaved }: { onSaved: (entry: SavedEntry) => void }) {
             rows={3}
             error={errors.note !== undefined}
             inputProps={{ ...register("note"), "aria-describedby": "note-help" }}
-            sx={{ ...inputSx, height: "auto", alignItems: "flex-start", py: 0 }}
+            sx={{
+              ...inputSx,
+              height: "auto",
+              alignItems: "flex-start",
+              py: 1.25,
+              "& textarea": { height: "72px !important", lineHeight: 1.45 },
+            }}
           />
         </Field>
       </Box>
@@ -537,6 +547,7 @@ export function RecordTimeEntryPage() {
       <PageHeader
         title={area?.label ?? "Record a time entry"}
         description={area?.description ?? ""}
+        crumbs={false}
       />
       <RequireSignIn>
         <Box
