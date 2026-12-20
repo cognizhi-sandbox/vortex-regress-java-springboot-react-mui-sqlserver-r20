@@ -58,8 +58,11 @@ test("[CGNZ97-C-0003] the global navigation with a Home link is shown on every p
   for (const open of pages) {
     await open();
     const nav = page.getByRole("navigation");
+    await expect(nav).toHaveCount(1);
     await expect(nav).toBeVisible();
-    await nav.getByRole("link", { name: /home/i }).click();
+    const home = nav.getByRole("link", { name: "Home", exact: true });
+    await expect(home).toHaveCount(1);
+    await home.click();
     await expect(page).toHaveURL(/\/$/);
   }
 });
