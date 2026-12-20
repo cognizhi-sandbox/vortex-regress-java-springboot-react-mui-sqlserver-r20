@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review entries — Admin, Everyone's entries + week lock · Mobile</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#1E5AA8;--pl:#E8F0FB;--pd:#163F78;--s:#00796B;--sl:#E0F2F1;--err:#C62828;--errd:#8E0000;--warn:#B26A00;--warnl:#FFF4E5;--ok:#2E7D32;--okl:#E8F5E9;--t1:#1C2430;--t2:#5A6473;--div:#E3E7ED;--bg:#F6F8FB;--paper:#fff;--r:8px;--sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono','Cascadia Mono',Consolas,monospace}
+html,body{height:100%}body{font-family:var(--sans);font-size:14px;color:var(--t1);background:var(--bg);line-height:1.45}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.spacer{flex:1}.mono{font-family:var(--mono)}.bar{fill:#1E5AA8}.hide{display:none!important}
+.m{display:flex;flex-direction:column;height:100vh;position:relative}
+header.top{display:flex;align-items:center;gap:12px;background:var(--paper);border-bottom:1px solid var(--div);padding:0 12px 0 16px;height:56px;flex:none;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;cursor:pointer}
+.logo{width:28px;height:28px;border-radius:7px;background:var(--p);display:grid;place-items:center}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--sl);color:var(--s);display:grid;place-items:center;font-weight:600;font-size:12px}
+.uname{font-weight:600;font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;background:var(--pl);color:var(--pd)}.badge .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.iconbtn{height:44px;background:none;border:none;padding:0 4px;border-radius:22px;display:flex;gap:2px;align-items:center;color:var(--t1)}
+.menu{position:absolute;right:12px;top:52px;width:240px;background:var(--paper);border:1px solid var(--div);border-radius:var(--r);box-shadow:0 8px 24px rgba(28,36,48,.12);padding:8px;display:none;z-index:20}.menu.open{display:block}
+.menu .mi{display:flex;align-items:center;gap:10px;height:44px;padding:0 10px;border-radius:6px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 14px;border-radius:var(--r);font-weight:600;font-size:14px;border:1px solid transparent;white-space:nowrap}
+.btn-p{background:var(--p);color:#fff}.btn-s{background:var(--paper);color:var(--t1);border-color:var(--div)}.btn-g{background:transparent;color:var(--t2)}.btn-d{background:var(--err);color:#fff}
+main{flex:1;overflow:auto;display:flex;flex-direction:column}.content{padding:16px;flex:1}
+.ph{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}.ph h1{font-size:22px;font-weight:600;line-height:1.25}.ph p{color:var(--t2);margin-top:4px}
+.card{background:var(--paper);border:1px solid var(--div);border-radius:var(--r);padding:16px}
+.ch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-bottom:12px}.ch h2{font-size:16px;font-weight:600}.sub{color:var(--t2);font-size:12px}
+.leg{display:flex;gap:16px;font-size:12px;color:var(--t2);align-items:center}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:var(--r);border:1px solid}.a-warn{background:var(--warnl);border-color:#F3D9AE}.a-warn .ai{color:var(--warn)}.a-ok{background:var(--okl);border-color:#C3E3C5}.a-ok .ai{color:var(--ok)}
+.sw{border:none;background:none;color:var(--t1);padding:0 4px;min-height:44px;display:inline-flex;align-items:center;gap:10px;font-weight:600}
+.sw .tr{width:36px;height:20px;border-radius:10px;background:#B8C0CC;position:relative}.sw .tr::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
+.sw[aria-checked=true] .tr{background:var(--p)}.sw[aria-checked=true] .tr::after{left:18px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--div);min-height:56px}
+.li .d{font-family:var(--mono);font-size:12px;color:var(--t2)}.li .h{font-family:var(--mono);font-size:14px;font-weight:600;margin-left:auto;white-space:nowrap}
+.gf{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--t2);padding-top:12px}
+.pg{width:44px;height:44px;border-radius:6px;border:1px solid var(--div);background:var(--paper);display:grid;place-items:center;color:var(--t2)}
+footer.foot{padding:12px 16px;font-size:12px;color:var(--t2);display:flex;flex-wrap:wrap;gap:4px 12px}
+.bnav{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);border-top:1px solid var(--div);height:64px;padding-bottom:4px}
+.bn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:500;color:var(--t2);cursor:pointer}
+.bn .pill{width:56px;height:28px;border-radius:14px;display:grid;place-items:center}.bn.on{color:var(--pd);font-weight:600}.bn.on .pill{background:var(--pl);color:var(--p)}
+.sheet{position:absolute;inset:0;background:rgba(28,36,48,.45);display:flex;align-items:flex-end;z-index:30}
+.dlg{background:var(--paper);width:100%;border-radius:16px 16px 0 0;padding:20px 16px 24px;box-shadow:0 -8px 32px rgba(28,36,48,.2)}.dlg h2{font-size:18px;font-weight:600}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--t2);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid #C5CDD8;border-radius:var(--r)}.inp input{border:none;outline:none;font:inherit;flex:1;min-width:0;font-family:var(--mono)}
+.help{font-size:12px;color:var(--t2);margin-top:6px}
+.weekbox{padding:12px;border:1px solid var(--div);border-radius:var(--r);background:var(--bg);margin-top:12px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}.days span{height:28px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:600;background:var(--pl);color:var(--pd)}
+</style></head><body><div class="m">
+<header class="top"><div class="brand" data-goto="Landing page · Mobile"><span class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>Time entries</div><div class="spacer"></div>
+<button class="iconbtn" aria-label="Account menu" aria-expanded="false" id="ub"><span class="avatar">PR</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="menu" id="um" role="menu"><div style="padding:8px 10px 10px;border-bottom:1px solid var(--div);margin-bottom:4px"><div class="uname">Priya Raman</div><span class="badge" style="margin-top:6px"><span class="dot"></span>Admin</span></div><a class="mi" role="menuitem">Account</a><a class="mi" role="menuitem">Sign out</a></div></header>
+<main><div class="content">
+<div class="ph"><div><h1>Review entries</h1><p>Your hours per day, and entries for you or everyone.</p></div>
+<button class="btn btn-p" data-open="lockdlg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Lock a week</button>
+<a class="btn btn-s" data-goto="Record a time entry — form · Mobile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Record a time entry</a></div>
+<div class="alert a-ok result hide" role="status" style="margin-bottom:16px"><span class="ai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><div><div style="font-weight:600">Week of Mon 14 Dec – Sun 20 Dec 2026 is locked</div><div>Saves and changes dated in that week are now refused for everyone.</div></div></div>
+<section class="card" aria-labelledby="ct"><div class="ch"><div><h2 id="ct">Your hours per day</h2><div class="sub">Last 2 weeks · 7 Dec – 20 Dec 2026</div></div><div class="leg"><span><i style="background:#1E5AA8"></i>Hours</span><span><i style="background:#00796B;width:4px"></i>Public holiday (NZ)</span></div></div>
+<svg width="292" height="180" viewBox="0 0 324 180" role="img" aria-label="Bar chart of total hours per day" style="display:block;width:100%;height:auto;font-family:var(--sans)">
+<g stroke="#E3E7ED"><line x1="34" x2="316" y1="154" y2="154"/><line x1="34" x2="316" y1="128" y2="128"/><line x1="34" x2="316" y1="101" y2="101"/><line x1="34" x2="316" y1="75" y2="75"/><line x1="34" x2="316" y1="48" y2="48"/><line x1="34" x2="316" y1="22" y2="22"/></g>
+<g font-size="11" fill="#5A6473" text-anchor="end"><text x="28" y="158">0</text><text x="28" y="132">2</text><text x="28" y="105">4</text><text x="28" y="79">6</text><text x="28" y="52">8</text><text x="28" y="26">10</text></g>
+<rect x="38" y="48" width="13" height="106" rx="2" class="bar"/><rect x="58" y="48" width="13" height="106" rx="2" class="bar"/><rect x="78" y="55" width="13" height="99" rx="2" class="bar"/><rect x="98" y="68" width="13" height="86" rx="2" class="bar"/><rect x="118" y="55" width="13" height="99" rx="2" class="bar"/><rect x="138" y="128" width="13" height="26" rx="2" class="bar"/>
+<rect x="179" y="68" width="13" height="86" rx="2" class="bar"/><rect x="199" y="55" width="13" height="99" rx="2" class="bar"/><rect x="219" y="68" width="13" height="86" rx="2" class="bar"/><rect x="239" y="62" width="13" height="92" rx="2" class="bar"/><rect x="259" y="48" width="13" height="106" rx="2" class="bar"/>
+<g font-size="11" fill="#5A6473"><text x="35" y="172">7 Dec</text><text x="176" y="172">14 Dec</text></g><line x1="34" x2="316" y1="154" y2="154" stroke="#B8C0CC"/></svg></section>
+<section class="card" style="margin-top:16px;padding:16px 16px 12px"><div class="ch">
+<div data-own class="hide"><h2>Your entries</h2><div class="sub">Newest first · use Sort to reorder</div></div>
+<div data-all><h2>Everyone’s entries</h2><div class="sub">All users · newest first · use Sort to reorder</div></div>
+<button class="sw" role="switch" aria-checked="true"><span class="tr"></span>Everyone’s entries</button></div>
+<button class="btn btn-s" style="font-weight:500;margin-bottom:4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>Sort: Date, newest first ▾</button>
+<div data-own class="hide">
+<div class="li"><div><div class="d">Fri 18 Dec 2026</div><div>Support rota</div></div><div class="h">4.00 h</div></div>
+<div class="li"><div><div class="d">Fri 18 Dec 2026</div><div>Customer call, follow-up notes</div></div><div class="h">4.00 h</div></div>
+<div class="li"><div><div class="d">Thu 17 Dec 2026</div><div>Data Grid sorting fixes</div></div><div class="h">7.00 h</div></div>
+<div class="li"><div><div class="d">Wed 16 Dec 2026</div><div>Onboarding session for new starter</div></div><div class="h">6.50 h</div></div>
+<div class="gf"><span>1–4 of 52</span><span style="display:flex;gap:8px"><button class="pg" aria-label="Previous page" disabled>‹</button><button class="pg" aria-label="Next page">›</button></span></div></div>
+<div data-all>
+<div class="li"><div><div class="d">Sat 19 Dec 2026 · <span title="a91d04b7-2c6e-4f13-8b5d-0e7c93a2d118">a91d04b7…</span></div><div>Release window on call</div></div><div class="h">2.00 h</div></div>
+<div class="li"><div><div class="d">Fri 18 Dec 2026 · <span title="e04a6d93-5f1b-47c8-b2e9-8a3d1c7f0b26">e04a6d93…</span></div><div>Support rota</div></div><div class="h">4.00 h</div></div>
+<div class="li"><div><div class="d">Fri 18 Dec 2026 · <span title="c7e5b2f0-91a8-4e6d-a3c2-6f0d8b14e95c">c7e5b2f0…</span></div><div>Pairing on chart holiday markers</div></div><div class="h">7.50 h</div></div>
+<div class="li"><div><div class="d">Fri 18 Dec 2026 · <span title="a91d04b7-2c6e-4f13-8b5d-0e7c93a2d118">a91d04b7…</span></div><div>Code review — holidays client</div></div><div class="h">7.00 h</div></div>
+<div class="li"><div><div class="d">Fri 18 Dec 2026 · <span title="3f2c9a1e-7b40-4d2e-9c1a-5e8b0d21f6a4">3f2c9a1e…</span></div><div>Sprint planning and backlog grooming</div></div><div class="h">6.50 h</div></div>
+<div class="gf"><span>1–5 of 206</span><span style="display:flex;gap:8px"><button class="pg" aria-label="Previous page" disabled>‹</button><button class="pg" aria-label="Next page">›</button></span></div></div>
+</section></div>
+<footer class="foot"><span>Time entries</span><span>Signed in with Microsoft Entra ID</span><span class="mono">v1.0.0</span></footer></main>
+<nav class="bnav" aria-label="Main">
+<a class="bn" data-goto="Landing page · Mobile"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a>
+<a class="bn" data-goto="Record a time entry — form · Mobile"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>Record</a>
+<a class="bn on" aria-current="page" data-goto="Review entries — Admin, Everyone's entries + week lock · Mobile"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></span>Review</a></nav>
+<div class="sheet hide" id="lockdlg"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="lt">
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:4px"><h2 id="lt">Lock a week</h2><div class="spacer"></div><button class="btn btn-g" style="width:44px;padding:0" aria-label="Close" data-close="lockdlg">✕</button></div>
+<p style="color:var(--t2);margin-bottom:16px">Pick any date. The whole week it falls in, Monday to Sunday, is locked.</p>
+<div class="field"><label for="wd">Date in the week</label><div class="inp"><input id="wd" value="16/12/2026" aria-describedby="wh"></div><div class="help" id="wh">Dates are day/month/year.</div></div>
+<div class="weekbox"><div style="font-weight:600">Week of Mon 14 Dec – Sun 20 Dec 2026</div><div class="days"><span>Mon 14</span><span>Tue 15</span><span>Wed 16</span><span>Thu 17</span><span>Fri 18</span><span>Sat 19</span><span>Sun 20</span></div></div>
+<div class="alert a-warn" style="margin-top:12px"><span class="ai">⚠</span><div>Once it’s locked, nobody — Admins included — can add or change entries dated in this week. Locking can’t be undone here.</div></div>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:20px"><button class="btn btn-d" data-confirm>Lock week of 14 Dec</button><button class="btn btn-s" data-close="lockdlg">Cancel</button></div>
+</div></div>
+</div>
+<script>
+var ub=document.getElementById('ub'),um=document.getElementById('um');ub.addEventListener('click',function(){var o=um.classList.toggle('open');ub.setAttribute('aria-expanded',o)});
+document.querySelectorAll('.sw').forEach(function(s){s.addEventListener('click',function(){var on=s.getAttribute('aria-checked')!=='true';s.setAttribute('aria-checked',on);document.querySelectorAll('[data-own]').forEach(function(e){e.classList.toggle('hide',on)});document.querySelectorAll('[data-all]').forEach(function(e){e.classList.toggle('hide',!on)})})});
+document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){document.getElementById(b.dataset.open).classList.remove('hide')})});
+document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){document.getElementById(b.dataset.close).classList.add('hide')})});
+document.querySelectorAll('[data-confirm]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('lockdlg').classList.add('hide');document.querySelectorAll('.result').forEach(function(r){r.classList.remove('hide')})})});
+</script></body></html>

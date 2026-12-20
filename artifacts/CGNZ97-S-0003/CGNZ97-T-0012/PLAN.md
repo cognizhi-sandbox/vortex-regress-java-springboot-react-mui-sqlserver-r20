@@ -17,7 +17,7 @@ Deliver the whole change `cgnz97-i-0003-review-entries` in one run, backend (`ba
 See the ticket description. Reuses `timeentry/` files only as D1/D2 require.
 
 ## Design reference
-Approved mockups, route `/review-entries` (confirm against the router): MCK-17/18 Reader own entries (1440/390); MCK-19/20 Admin, Everyone's entries and lock (1440/390); MCK-21/22 lock confirm and result (1440/390); MCK-23/24 empty and holidays-unavailable (1440/390). The platform exports them under `artifacts/CGNZ97-S-0003/design/` when present; otherwise fetch with `a2a_get_capability_brief_design`.
+Approved mockups, route `/review-entries` (confirm against the router): MCK-17/18 Reader own entries (1440/390); MCK-19/20 Admin, Everyone's entries and lock (1440/390); MCK-21/22 lock confirm and result (1440/390); MCK-23/24 empty and holidays-unavailable (1440/390). Exported under `artifacts/CGNZ97-S-0003/design/` (see MANIFEST.md there).
 
 ## Definition of Done
 AC-1 to AC-14 of the ticket, each proved by a test citing its case key; the app builds, typechecks, lints and its unit and E2E suites are green.
