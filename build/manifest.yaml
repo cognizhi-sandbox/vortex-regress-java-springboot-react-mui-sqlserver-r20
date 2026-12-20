@@ -1,0 +1,95 @@
+schemaVersion: 1
+program:
+  key: time-entries
+  title: "Time entries"
+  source: authored
+  generator: vortex-authored-spec
+  sourceRef: vortex/authored/bd5a5718
+capabilities:
+  - slug: record-time-entry
+    title: "Record a time entry"
+    order: 1
+    dependsOn: []
+    priority: 0
+    change:
+      dir: openspec/changes/sx-record-time-entry
+      specCapabilities:
+        - record-time-entry
+    canvas:
+      problem: "People need to record the hours they worked on a date, with a short note. Without it there is no data to review."
+      solution: "A signed-in user (Admin or Reader) records entries for themselves through a form with Date, Hours and Note and a Save button, checked in the browser and on the server. The database (SQL Server 2022) tidies the note on every insert and update, and each save tells the outside Notification service (notification.v1, POST /v1/notifications), answering within 1 second, with health, a Prometheus counter and a log line per save."
+      userStories:
+        - "As a signed-in user, I want to record the hours I worked on a date with a note, so that my time is on record."
+        - "As a signed-in user, I want the form to tell me when hours or date are invalid, so that I can fix them before sending."
+        - "As an operator, I want health, a saved-entries metric and a log line per save, so that I can watch the application."
+      acceptanceCriteria:
+        - "Own entries only — Entry recorded for self: it is stored with the user's own user id"
+        - "Own entries only — Change in a locked week: the change is refused"
+        - "Notification failure tolerated — Notification down: the save succeeds within 1 second and the failure is logged"
+        - "Save response time — Normal save: the answer arrives within 1 second"
+        - "Health endpoint — Health requested: it reports the application is up"
+        - "Saved entries counter — Counter increments: /actuator/prometheus shows N+1"
+        - "Log line per save — One line per save: exactly one structured line for the save is written"
+        - "Note tidied by the database — Note with extra spaces: the stored note is 'worked on report'"
+        - "Entry storage — Stored columns: the row holds only user id, date, hours and note"
+        - "Notify on save — Notification sent: one POST /v1/notifications is sent to the Notification service"
+        - "Entry form — Form shown: fields labelled Date, Hours and Note and a Save button are shown"
+        - "Browser-side checks — Invalid hours: an error is shown and nothing is sent"
+        - "Browser-side checks — Future date: an error is shown and nothing is sent"
+        - "Server-side validation — Hours zero: the server answers 400 and stores nothing"
+        - "Server-side validation — Future date: the server answers 400 and stores nothing"
+        - "Locked week refused — Save in locked week: the server refuses it with a message that the week is locked"
+      outOfScope:
+        - "Deleting entries"
+        - "Reviewing entries, the chart and week locking (the next feature)"
+      risksAssumptions: []
+      techStack: []
+      affectedCode: []
+    evidence:
+      irRefs: [IV-be93c12d-5a1a2967-001, IV-be93c12d-7e7a9821-001, IV-be93c12d-7e7a9821-002, IV-be93c12d-7e7a9821-003, IV-be93c12d-7e7a9821-004, IV-be93c12d-7e7a9821-005, IV-be93c12d-a750706a-001, IV-be93c12d-a750706a-002, IV-be93c12d-c52a1025-001, IV-be93c12d-e12bff40-001, IV-be93c12d-e12bff40-002, IV-be93c12d-e12bff40-003, IV-be93c12d-e12bff40-004]
+      reviewedBy: null
+      reviewedAt: null
+  - slug: review-entries
+    title: "Review entries"
+    order: 2
+    dependsOn:
+      - record-time-entry
+    priority: 0
+    change:
+      dir: openspec/changes/sx-review-entries
+      specCapabilities:
+        - review-entries
+    canvas:
+      problem: "Users who record time entries need to see them, and an Admin needs to review everyone's entries and freeze a week."
+      solution: "A sortable table of the user's own entries, newest first, and a chart of total hours per day read from a database view, with public-holiday markers from the Holidays service (holidays.v3). An Admin can switch the table to everyone's entries and lock a week through a stored procedure."
+      userStories:
+        - "As a user, I want to see my own entries newest first in a sortable table, so that I can check what I recorded."
+        - "As a user, I want a chart of total hours per day with public holidays marked, so that I can see my workload."
+        - "As an Admin, I want to switch the table to everyone's entries, so that I can review all time."
+        - "As an Admin, I want to lock a week, so that no entry dated in it can be added or changed."
+      acceptanceCriteria:
+        - "Everyone's entries control — Admin switches the table: the table lists the entries of all users"
+        - "Locked week blocks changes — Reader adds to a locked week: the save is refused and nothing is stored"
+        - "Locked week blocks changes — Admin changes in a locked week: the change is refused"
+        - "Reader cannot lock — Reader tries to lock: the server answers 403 and no week is locked"
+        - "Own entries table — Default order: only the user's entries appear, newest date first"
+        - "Own entries table — User sorts: the rows are ordered by hours"
+        - "Daily totals chart — Chart shows totals: that date shows 7 hours as returned by the database view"
+        - "Reader refused everyone's entries — Control hidden: no Everyone's entries control is offered"
+        - "Reader refused everyone's entries — Server refuses: the server answers 403"
+        - "Holiday markers — Holidays marked: that date carries a holiday marker"
+        - "User's country — Claim present: the country code NZ is used"
+        - "User's country — Claim missing: the configured default country is used"
+        - "Holidays failure — Service down: the chart shows with no markers and the page loads"
+        - "Admin locks a week — Admin locks: the stored procedure writes the locked-weeks row for that Monday and the week runs Monday to Sunday"
+      outOfScope:
+        - "Recording entries (the previous feature)"
+        - "Unlocking a week"
+        - "Deleting entries"
+      risksAssumptions: []
+      techStack: []
+      affectedCode: []
+    evidence:
+      irRefs: [IV-be93c12d-566b5796-001, IV-be93c12d-5a1a2967-002, IV-be93c12d-5a1a2967-003, IV-be93c12d-5dcf551e-001, IV-be93c12d-5dcf551e-002, IV-be93c12d-5dcf551e-003, IV-be93c12d-5dcf551e-004, IV-be93c12d-5dcf551e-005, IV-be93c12d-5dcf551e-006, IV-be93c12d-5dcf551e-007]
+      reviewedBy: null
+      reviewedAt: null
