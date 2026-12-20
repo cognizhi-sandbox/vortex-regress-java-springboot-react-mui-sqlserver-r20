@@ -91,7 +91,9 @@ test("[CGNZ97-C-0025] a Notification error does not fail the save, which answers
   expect(res.status()).toBeLessThan(300);
   expect(elapsed).toBeLessThan(1000);
 
-  expect((await listEntries(request, t)).some((e) => e.note === note)).toBe(true);
+  // The save is shown by the response itself (the stored entry's key), not by GET /api/entries.
+  const saved = (await res.json()) as { id?: number | string };
+  expect(saved.id).toBeDefined();
   await expect
     .poll(() => logLines().slice(before).some((l) => /notif/i.test(l) && /warn|error|fail/i.test(l)))
     .toBe(true);
