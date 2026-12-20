@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
 import type { Server } from "node:http";
+import { resolve } from "node:path";
 
 import {
   OPEN_DATE,
@@ -35,6 +37,10 @@ test.beforeEach(() => {
 });
 
 const admin = () => token({ sub: newUser("admin"), roles: ["Admin"] });
+// The database files the application applies at start (schema from the entities, objects.sql for
+// triggers). The suite has no SQL client, so the stored table and its trigger are read from them.
+const dbFile = (name: string) =>
+  readFileSync(resolve(process.cwd(), "backend/src/main/resources/db", name), "utf8");
 const mark = (p: string) => `${p}-${Math.random().toString(36).slice(2, 8)}`;
 
 // case: CGNZ97-C-0023@v1
@@ -157,12 +163,21 @@ test("[CGNZ97-C-0029] exactly one structured log line is written for a save", as
 });
 
 // case: CGNZ97-C-0030@v1
-// The suite has no SQL client (no SQL Server driver or sqlcmd in the acceptance runner), so the direct
-// INSERT and UPDATE of the case cannot be run. The nearest observable path is the API's insert (POST)
-// and update (PUT); the stored note is read back from the list. Raised in the submission summary.
+// The suite has no SQL client (no SQL Server driver or sqlcmd in the acceptance runner), so a direct
+// INSERT and UPDATE cannot be run. The test checks that the database itself carries a trigger on the
+// entries table for INSERT and UPDATE that rewrites note, and that the API path yields the tidied note.
 test("[CGNZ97-C-0030] the note '  worked   on  report  ' is stored as 'worked on report' on insert and on update", async ({
   request,
 }) => {
+  const objects = dbFile("objects.sql");
+  const trigger = objects
+    .split(/^\s*GO\s*$/im)
+    .find((st) => /create\s+trigger/i.test(st) && /\bnote\b/i.test(st) && /time_?entr/i.test(st));
+  expect(trigger, "objects.sql defines a trigger on the time entries table that rewrites note").toBeDefined();
+  expect(trigger).toMatch(/after\s+[^\n]*insert/i);
+  expect(trigger).toMatch(/after\s+[^\n]*update/i);
+  expect(trigger).toMatch(/update\s+[\s\S]*set\s+note\s*=/i);
+
   const t = token({ sub: newUser("reader"), roles: ["Reader"] });
   const messy = "  worked   on  report  ";
   const first = await mustSave(request, t, { date: OPEN_DATE, hours: 1, note: messy });
@@ -182,6 +197,22 @@ test("[CGNZ97-C-0030] the note '  worked   on  report  ' is stored as 'worked on
 test("[CGNZ97-C-0031] a stored entry holds only user id, date, hours and note (plus its key)", async ({
   request,
 }) => {
+  // The table's own columns, from the generated schema: the table that holds a note.
+  const table = dbFile("schema.sql")
+    .split(/create\s+table/i)
+    .slice(1)
+    .find((t) => /\bnote\b/i.test(t));
+  expect(table, "schema.sql has a table with a note column").toBeDefined();
+  const columns = (table ?? "")
+    .slice((table?.indexOf("(") ?? -1) + 1)
+    .split("\n")
+    .map((l) => l.trim().match(/^(\w+)\s+\w+/)?.[1]?.toLowerCase())
+    .filter((c): c is string => !!c && !["primary", "constraint", "foreign", "unique"].includes(c));
+  expect(columns.sort()).toEqual(
+    columns.filter((c) => /^(id|user_?id|entry_?date|date|hours|note)$/.test(c)).sort(),
+  );
+  expect(columns).toEqual(expect.arrayContaining(["hours", "note"]));
+
   const sub = newUser("reader");
   const t = token({ sub, roles: ["Reader"] });
   const note = mark("c31");
