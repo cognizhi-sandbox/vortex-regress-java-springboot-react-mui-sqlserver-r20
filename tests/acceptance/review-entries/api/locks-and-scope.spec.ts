@@ -110,19 +110,19 @@ test("[CGNZ97-C-0022] an Admin locks the week of a Wednesday: Monday to Sunday a
   request,
 }) => {
   const a = token({ sub: newUser("admin"), roles: ["Admin"] });
-  const res = await lockWeek(request, a, "2026-12-09"); // a Wednesday: normalised to Monday 2026-12-07
+  const res = await lockWeek(request, a, "2026-12-23"); // a Wednesday: normalised to Monday 2026-12-21
   expect(res.status()).toBeLessThan(300);
 
   for (const [date, note] of [
-    ["2026-12-07", "mon"],
-    ["2026-12-13", "sun"],
+    ["2026-12-21", "mon"],
+    ["2026-12-27", "sun"],
   ]) {
     const save = await saveEntry(request, a, { date, hours: 1, note });
     expect(save.status(), `save on ${date}`).toBe(409);
   }
   // The days either side of the week are not locked.
-  expect((await saveEntry(request, a, { date: "2026-12-06", hours: 1, note: "prev-sun" })).status())
+  expect((await saveEntry(request, a, { date: "2026-12-20", hours: 1, note: "prev-sun" })).status())
     .toBeLessThan(300);
-  expect((await saveEntry(request, a, { date: "2026-12-14", hours: 1, note: "next-mon" })).status())
+  expect((await saveEntry(request, a, { date: "2026-12-28", hours: 1, note: "next-mon" })).status())
     .toBeLessThan(300);
 });
