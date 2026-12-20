@@ -46,4 +46,23 @@ class TraceIdFilterTest {
         .isNotEqualTo("0".repeat(32))
         .matches("[0-9a-f]{32}");
   }
+
+  @Test
+  void honoursAPlainRequestIdAndReplacesAnOddOne() {
+    assertThat(TraceIdFilter.requestIdOf("abc-123")).isEqualTo("abc-123");
+    assertThat(TraceIdFilter.requestIdOf("bad id\n")).matches("[0-9a-f-]{36}");
+    assertThat(TraceIdFilter.requestIdOf(null)).matches("[0-9a-f-]{36}");
+  }
+
+  @Test
+  void returnsTheRequestIdAndKeepsItInTheLogContext() throws Exception {
+    MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/hello");
+    request.addHeader("X-Request-Id", "req-9");
+    MockHttpServletResponse response = new MockHttpServletResponse();
+    String[] seen = new String[1];
+    new TraceIdFilter().doFilter(request, response, (rq, rs) -> seen[0] = TraceIdFilter.currentRequestId());
+    assertThat(seen[0]).isEqualTo("req-9");
+    assertThat(response.getHeader("X-Request-Id")).isEqualTo("req-9");
+    assertThat(TraceIdFilter.currentRequestId()).isNull();
+  }
 }
