@@ -1,0 +1,81 @@
+{
+  "key": "CGNZ97-MCK-7",
+  "mockup": "artifacts/CGNZ97-S-0001/design/default-error-state.html",
+  "url": "http://localhost:5190/review-entries",
+  "width": 1440,
+  "at": "2026-12-20T04:21:46.255Z",
+  "pixelDifference": 0.0216,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "span at 1105,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Raman",
+      "mockup": "div at 1147,20"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 1227,17"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at 1308,10"
+    },
+    {
+      "kind": "missing",
+      "text": "Try again",
+      "mockup": "button at 714,426"
+    },
+    {
+      "kind": "style",
+      "text": "Go to Home",
+      "prop": "position",
+      "mockup": "831,426",
+      "built": "819,425"
+    },
+    {
+      "kind": "missing",
+      "text": "Reference req_7f3a9c21e4b0 — quote it if you contact support.",
+      "mockup": "p at 658,482"
+    },
+    {
+      "kind": "missing",
+      "text": "req_7f3a9c21e4b0",
+      "mockup": "span at 714,482"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 353,869"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1372,869"
+    },
+    {
+      "kind": "extra",
+      "text": "Retry",
+      "built": "button at 724,425"
+    }
+  ]
+}
