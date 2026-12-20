@@ -1,0 +1,156 @@
+{
+  "key": "CGNZ97-MCK-14",
+  "mockup": "artifacts/CGNZ97-S-0002/design/mobile-record-a-time-entry-refused-by-the-serve.html",
+  "url": "http://localhost:5199/record-time-entry?state=locked",
+  "width": 390,
+  "at": "2026-12-20T05:01:54.182Z",
+  "pixelDifference": 0.1338,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "color",
+      "mockup": "rgb(0, 0, 0)",
+      "built": "rgba(0, 0, 0, 0.54)"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "radius",
+      "mockup": "22px",
+      "built": "50%"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "box",
+      "mockup": "64x44",
+      "built": "40x40"
+    },
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "position",
+      "mockup": "314,6",
+      "built": "334,8"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "position",
+      "mockup": "33,327",
+      "built": "33,336"
+    },
+    {
+      "kind": "style",
+      "text": "2026-12-09",
+      "prop": "position",
+      "mockup": "72,359",
+      "built": "71,369"
+    },
+    {
+      "kind": "style",
+      "text": "This date is in a locked week.",
+      "prop": "position",
+      "mockup": "33,400",
+      "built": "33,410"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "33,433",
+      "built": "33,444"
+    },
+    {
+      "kind": "style",
+      "text": "6",
+      "prop": "position",
+      "mockup": "72,467",
+      "built": "71,478"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0, up to 24. Decimals allowed, e.g. 7.5.",
+      "prop": "position",
+      "mockup": "33,507",
+      "built": "33,518"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "position",
+      "mockup": "33,540",
+      "built": "33,552"
+    },
+    {
+      "kind": "style",
+      "text": "Client workshop prep and follow-up notes",
+      "prop": "position",
+      "mockup": "46,575",
+      "built": "45,586"
+    },
+    {
+      "kind": "style",
+      "text": "A short note about the work. Extra spaces are tidied when it is saved.",
+      "prop": "position",
+      "mockup": "33,664",
+      "built": "33,674"
+    },
+    {
+      "kind": "style",
+      "text": "Save",
+      "prop": "position",
+      "mockup": "33,727",
+      "built": "33,739"
+    },
+    {
+      "kind": "style",
+      "text": "Your Date, Hours and Note are kept so you can try again.",
+      "prop": "position",
+      "mockup": "33,783",
+      "built": "33,795"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "93,843",
+      "built": "93,855"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 338,843"
+    }
+  ]
+}

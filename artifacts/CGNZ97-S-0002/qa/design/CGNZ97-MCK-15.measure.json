@@ -1,0 +1,98 @@
+{
+  "key": "CGNZ97-MCK-15",
+  "mockup": "artifacts/CGNZ97-S-0002/design/default-record-a-time-entry-saved-confirmation.html",
+  "url": "http://localhost:5174/record-time-entry",
+  "width": 1440,
+  "at": "2026-12-20T05:30:05.238Z",
+  "pixelDifference": 0.0377,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "position",
+      "mockup": "1105,12",
+      "built": "1170,12"
+    },
+    {
+      "kind": "style",
+      "text": "Priya Raman",
+      "prop": "position",
+      "mockup": "1147,20",
+      "built": "1212,18"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 1227,17"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "108x36",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1308,10",
+      "built": "1358,10"
+    },
+    {
+      "kind": "style",
+      "text": "Time entry saved",
+      "prop": "box",
+      "mockup": "270x20",
+      "built": "656x21"
+    },
+    {
+      "kind": "style",
+      "text": "7.5 hours on Fri 18 Dec 2026 are recorded.",
+      "prop": "box",
+      "mockup": "270x20",
+      "built": "656x20"
+    },
+    {
+      "kind": "style",
+      "text": "You can change the hours and note of this entry until its week is locked.",
+      "prop": "box",
+      "mockup": "358x35",
+      "built": "390x18"
+    },
+    {
+      "kind": "style",
+      "text": "Record another entry",
+      "prop": "background",
+      "mockup": "rgb(30, 90, 168)",
+      "built": "rgb(22, 63, 120)"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1372,869"
+    },
+    {
+      "kind": "extra",
+      "text": "Reader",
+      "built": "span at 1293,19"
+    }
+  ]
+}

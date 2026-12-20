@@ -3,6 +3,8 @@ import { createServer, type Server } from "node:http";
 
 import { expect, type APIRequestContext } from "@playwright/test";
 
+import { auth, newUser, token } from "../review-entries/support";
+
 export {
   auth,
   listEntries,
@@ -61,9 +63,11 @@ export function logLines(): string[] {
   }
 }
 
-/** Sum of the saved-entries counter in /actuator/prometheus. */
+/** Sum of the saved-entries counter in /actuator/prometheus (behind a bearer token, like every actuator path but health). */
 export async function savedCounter(request: APIRequestContext): Promise<number> {
-  const res = await request.get("/actuator/prometheus");
+  const res = await request.get("/actuator/prometheus", {
+    headers: auth(token({ sub: newUser("metrics"), roles: ["Reader"] })),
+  });
   expect(res.status()).toBe(200);
   const text = await res.text();
   const lines = text

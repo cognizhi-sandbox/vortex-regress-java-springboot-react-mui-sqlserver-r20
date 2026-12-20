@@ -1,0 +1,108 @@
+{
+  "key": "CGNZ97-MCK-11",
+  "mockup": "artifacts/CGNZ97-S-0002/design/default-record-a-time-entry-browser-validation-e.html",
+  "url": "http://localhost:5174/record-time-entry",
+  "width": 1440,
+  "at": "2026-12-20T05:29:54.271Z",
+  "pixelDifference": 0.0393,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "PR",
+      "prop": "position",
+      "mockup": "1105,12",
+      "built": "1170,12"
+    },
+    {
+      "kind": "style",
+      "text": "Priya Raman",
+      "prop": "position",
+      "mockup": "1147,20",
+      "built": "1212,18"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 1227,17"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "108x36",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1308,10",
+      "built": "1358,10"
+    },
+    {
+      "kind": "style",
+      "text": "Fix 2 fields before saving",
+      "prop": "box",
+      "mockup": "165x20",
+      "built": "652x21"
+    },
+    {
+      "kind": "style",
+      "text": "Nothing has been sent yet.",
+      "prop": "box",
+      "mockup": "165x20",
+      "built": "652x20"
+    },
+    {
+      "kind": "missing",
+      "text": "2026-12-23",
+      "mockup": "input at 332,300"
+    },
+    {
+      "kind": "missing",
+      "text": "Release planning workshop",
+      "mockup": "textarea at 306,405"
+    },
+    {
+      "kind": "style",
+      "text": "Fix the highlighted fields, then Save.",
+      "prop": "box",
+      "mockup": "190x17",
+      "built": "624x18"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1372,869"
+    },
+    {
+      "kind": "extra",
+      "text": "Reader",
+      "built": "span at 1293,19"
+    },
+    {
+      "kind": "extra",
+      "text": "2026-12-31",
+      "built": "input at 331,302"
+    },
+    {
+      "kind": "extra",
+      "text": "Quarterly report: reconciled the November figures with finance",
+      "built": "textarea at 305,407"
+    }
+  ]
+}
