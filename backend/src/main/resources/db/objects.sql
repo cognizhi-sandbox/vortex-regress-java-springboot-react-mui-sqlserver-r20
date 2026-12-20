@@ -18,3 +18,11 @@ BEGIN
     WHERE u.email COLLATE Latin1_General_CS_AS <> LOWER(u.email);
 END
 GO
+CREATE TRIGGER {schema}.time_entries_tidy_note ON {schema}.time_entries AFTER INSERT, UPDATE AS
+BEGIN
+  SET NOCOUNT ON;
+  UPDATE t SET note = LTRIM(RTRIM(REPLACE(REPLACE(REPLACE(t.note, N' ', NCHAR(1) + NCHAR(2)), NCHAR(2) + NCHAR(1), N''), NCHAR(1) + NCHAR(2), N' ')))
+    FROM {schema}.time_entries t JOIN inserted i ON i.id = t.id
+    WHERE t.note IS NOT NULL;
+END
+GO

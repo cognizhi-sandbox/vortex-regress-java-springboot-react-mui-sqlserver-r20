@@ -61,17 +61,19 @@ describe("RecordTimeEntryPage", () => {
   });
 
   it("[CGNZ97-C-0034] shows an error for Hours 25 and sends nothing", async () => {
-    const send = vi.fn(async () => Response.json({}));
+    const send = vi.fn<(url: string) => Promise<Response>>(async () => Response.json({}));
     vi.stubGlobal("fetch", send);
     renderPage();
     fill("2026-09-02", "25");
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
-    expect(await screen.findByText("Hours must be more than 0 and at most 24.", { selector: "span" })).toBeDefined();
+    expect(
+      await screen.findByText("Hours must be more than 0 and at most 24.", { selector: "span" }),
+    ).toBeDefined();
     expect(send).not.toHaveBeenCalled();
   });
 
   it("[CGNZ97-C-0035] shows an error for a date after today and sends nothing", async () => {
-    const send = vi.fn(async () => Response.json({}));
+    const send = vi.fn<(url: string) => Promise<Response>>(async () => Response.json({}));
     vi.stubGlobal("fetch", send);
     renderPage();
     fill(tomorrow(), "2");
@@ -81,8 +83,7 @@ describe("RecordTimeEntryPage", () => {
   });
 
   it("sends the entry with an Idempotency-Key and shows the saved confirmation", async () => {
-    const send = vi.fn(async (_url: string, init?: RequestInit) => {
-      void init;
+    const send = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(async () => {
       return Response.json(
         { id: 7, userId: "u", date: "2026-09-02", hours: 7.5, note: "report" },
         { status: 201 },
@@ -102,7 +103,7 @@ describe("RecordTimeEntryPage", () => {
   it("shows the server's locked-week message and keeps the typed values", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () =>
+      vi.fn<() => Promise<Response>>(async () =>
         Response.json(
           { title: "Week locked", status: 409, detail: "The week of 2026-09-01 is locked." },
           { status: 409 },
@@ -113,8 +114,6 @@ describe("RecordTimeEntryPage", () => {
     fill("2026-09-02", "6");
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     expect(await screen.findByText("This entry wasn’t saved — the week is locked")).toBeDefined();
-    await waitFor(() =>
-      expect((screen.getByLabelText("Hours") as HTMLInputElement).value).toBe("6"),
-    );
+    await waitFor(() => expect(screen.getByLabelText<HTMLInputElement>("Hours").value).toBe("6"));
   });
 });

@@ -65,6 +65,12 @@ class TimeEntryApiTest {
 
   @Autowired private MockMvcTester mvc;
   @Autowired private JdbcTemplate jdbc;
+  @Autowired private com.example.app.config.ThrowawayDatabase.Schema schema;
+
+  /** The SQL with its tables in this context's own schema. */
+  private String q(String sql) {
+    return sql.replaceAll("\\b(time_entries|locked_week)\\b", schema.name() + ".$1");
+  }
 
   private static final String PAST = "2026-09-02";
 
@@ -110,7 +116,7 @@ class TimeEntryApiTest {
 
   private int count(String note) {
     return jdbc.queryForObject(
-        "SELECT count(*) FROM time_entries WHERE note = ?", Integer.class, note);
+        q("SELECT count(*) FROM time_entries WHERE note = ?"), Integer.class, note);
   }
 
   @Test
@@ -125,7 +131,7 @@ class TimeEntryApiTest {
     assertThat(res).hasStatus(201);
     assertThat(
             jdbc.queryForObject(
-                "SELECT user_id FROM time_entries WHERE note = 'c23'", String.class))
+                q("SELECT user_id FROM time_entries WHERE note = 'c23'"), String.class))
         .isEqualTo("reader-23");
   }
 
@@ -133,7 +139,7 @@ class TimeEntryApiTest {
   @DisplayName("[CGNZ97-C-0024] a change to an own entry in a locked week is refused")
   void refusesAChangeInALockedWeek() {
     long id = created("reader-24", "2026-10-07", 2, "c24");
-    assertThatCode(() -> jdbc.update("INSERT INTO locked_week (week_start) VALUES ('2026-10-05')"))
+    assertThatCode(() -> jdbc.update(q("INSERT INTO locked_week (week_start) VALUES ('2026-10-05')")))
         .doesNotThrowAnyException();
     var res =
         mvc.put()
@@ -145,7 +151,7 @@ class TimeEntryApiTest {
     assertThat(res).hasStatus(409);
     assertThat(
             jdbc.queryForObject(
-                "SELECT hours FROM time_entries WHERE id = ?", Double.class, id))
+                q("SELECT hours FROM time_entries WHERE id = ?"), Double.class, id))
         .isEqualTo(2.0);
   }
 
@@ -236,16 +242,16 @@ class TimeEntryApiTest {
     assertThatCode(
             () ->
                 jdbc.update(
-                    "INSERT INTO time_entries (user_id, entry_date, hours, note) VALUES ('t30', '2026-09-02', 1, '  worked   on  report  ')"))
+                    q("INSERT INTO time_entries (user_id, entry_date, hours, note) VALUES ('t30', '2026-09-02', 1, '  worked   on  report  ')")))
         .doesNotThrowAnyException();
     assertThat(
             jdbc.queryForObject(
-                "SELECT note FROM time_entries WHERE user_id = 't30'", String.class))
+                q("SELECT note FROM time_entries WHERE user_id = 't30'"), String.class))
         .isEqualTo("worked on report");
-    jdbc.update("UPDATE time_entries SET note = '   a    b ' WHERE user_id = 't30'");
+    jdbc.update(q("UPDATE time_entries SET note = '   a    b ' WHERE user_id = 't30'"));
     assertThat(
             jdbc.queryForObject(
-                "SELECT note FROM time_entries WHERE user_id = 't30'", String.class))
+                q("SELECT note FROM time_entries WHERE user_id = 't30'"), String.class))
         .isEqualTo("a b");
   }
 
@@ -255,18 +261,22 @@ class TimeEntryApiTest {
     List<String> columns =
         jdbc.queryForList(
             "SELECT column_name FROM information_schema.columns WHERE table_name = 'time_entries'"
-                + " AND table_schema = SCHEMA_NAME() ORDER BY column_name",
-            String.class);
+                + " AND table_schema = ? ORDER BY column_name",
+            String.class,
+            schema.name());
     assertThat(columns).containsExactlyInAnyOrder("id", "user_id", "entry_date", "hours", "note");
   }
 
   @Test
   @DisplayName("[CGNZ97-C-0032] one POST /v1/notifications is sent per save")
   void notifiesOnce() throws Exception {
-    created("reader-32", PAST, 1, "c32");
-    waitFor(() -> !notification.findAll(postRequestedFor(urlEqualTo("/v1/notifications"))).isEmpty());
+    long id = created("reader-32", PAST, 1, "c32");
+    var mine =
+        postRequestedFor(urlEqualTo("/v1/notifications"))
+            .withRequestBody(com.github.tomakehurst.wiremock.client.WireMock.containing("\"entryId\":\"" + id + "\""));
+    waitFor(() -> !notification.findAll(mine).isEmpty());
     Thread.sleep(500);
-    assertThat(notification.findAll(postRequestedFor(urlEqualTo("/v1/notifications")))).hasSize(1);
+    assertThat(notification.findAll(mine)).hasSize(1);
   }
 
   @Test
@@ -294,7 +304,7 @@ class TimeEntryApiTest {
   @Test
   @DisplayName("[CGNZ97-C-0038] a save dated in a locked week is refused with a message")
   void refusesALockedWeek() {
-    assertThatCode(() -> jdbc.update("INSERT INTO locked_week (week_start) VALUES ('2026-10-12')"))
+    assertThatCode(() -> jdbc.update(q("INSERT INTO locked_week (week_start) VALUES ('2026-10-12')")))
         .doesNotThrowAnyException();
     var res = save("reader-38", body("2026-10-14", 2, "c38")).exchange();
     assertThat(res).hasStatus(409);
