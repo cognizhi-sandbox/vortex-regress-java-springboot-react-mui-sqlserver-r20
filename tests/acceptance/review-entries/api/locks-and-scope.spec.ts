@@ -44,6 +44,38 @@ test("[CGNZ97-C-0010] a Reader's save into a locked week is refused and nothing 
   expect(mine.filter((e) => e.note === "locked-reader")).toHaveLength(0);
 });
 
+// case: CGNZ97-C-0010@v1
+test("[CGNZ97-C-0010] a Reader's save through the form into a locked week shows the week-locked message and stores nothing", async ({
+  page,
+  request,
+}) => {
+  const a = token({ sub: newUser("admin"), roles: ["Admin"] });
+  expect((await lockWeek(request, a, "2026-08-17")).status()).toBeLessThan(300);
+
+  const sub = newUser("reader");
+  const t = token({ sub, roles: ["Reader"] });
+  await signInAs(page, t, sub, ["Reader"]);
+  await page.goto("/");
+  await page
+    .getByRole("navigation")
+    .getByRole("link", { name: /record|log time|new entry|add entry|time entry/i })
+    .first()
+    .click();
+  await page.getByLabel("Date").fill("2026-08-19");
+  await page.getByLabel("Hours").fill("3");
+  await page.getByLabel("Note").fill("c10-form-locked");
+  const refused = page.waitForResponse(
+    (r) => r.request().method() === "POST" && r.url().includes("/api/time-entries"),
+  );
+  await page.getByRole("button", { name: "Save" }).click();
+  expect((await refused).status()).toBe(409);
+  await expect(page.getByText(/lock/i).first()).toBeVisible();
+
+  await openReview(page);
+  await expect(page.getByRole("grid")).toBeVisible();
+  await expect(page.getByRole("row", { name: /c10-form-locked/ })).toHaveCount(0);
+});
+
 // case: CGNZ97-C-0011@v1
 test("[CGNZ97-C-0011] an Admin's change to an entry in a locked week is refused, the entry is unchanged", async ({
   request,
