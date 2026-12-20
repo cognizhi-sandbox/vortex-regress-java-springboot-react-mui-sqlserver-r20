@@ -1,0 +1,445 @@
+{
+  "key": "CGNZ97-MCK-20",
+  "mockup": "artifacts/CGNZ97-S-0003/design/mobile-review-entries-admin-everyone-s-entries-week-l.html",
+  "url": "http://localhost:5181/review-entries",
+  "width": 390,
+  "at": "2026-12-20T07:21:02.176Z",
+  "pixelDifference": 0.2041,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "button at 314,6"
+    },
+    {
+      "kind": "style",
+      "text": "Lock a week",
+      "prop": "position",
+      "mockup": "16,136",
+      "built": "16,189"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "position",
+      "mockup": "16,192",
+      "built": "16,137"
+    },
+    {
+      "kind": "style",
+      "text": "Your hours per day",
+      "prop": "box",
+      "mockup": "195x23",
+      "built": "131x19"
+    },
+    {
+      "kind": "style",
+      "text": "0",
+      "prop": "position",
+      "mockup": "54,502",
+      "built": "83,517"
+    },
+    {
+      "kind": "missing",
+      "text": "2",
+      "mockup": "text at 54,476"
+    },
+    {
+      "kind": "missing",
+      "text": "4",
+      "mockup": "text at 54,449"
+    },
+    {
+      "kind": "missing",
+      "text": "6",
+      "mockup": "text at 54,423"
+    },
+    {
+      "kind": "missing",
+      "text": "8",
+      "mockup": "text at 54,396"
+    },
+    {
+      "kind": "style",
+      "text": "10",
+      "prop": "position",
+      "mockup": "48,370",
+      "built": "76,440"
+    },
+    {
+      "kind": "style",
+      "text": "7 Dec",
+      "prop": "position",
+      "mockup": "68,516",
+      "built": "91,532"
+    },
+    {
+      "kind": "style",
+      "text": "14 Dec",
+      "prop": "position",
+      "mockup": "209,516",
+      "built": "207,532"
+    },
+    {
+      "kind": "missing",
+      "text": "Everyone’s entries",
+      "mockup": "h2 at 33,594"
+    },
+    {
+      "kind": "style",
+      "text": "All users · newest first · use Sort to reorder",
+      "prop": "box",
+      "mockup": "226x17",
+      "built": "123x37"
+    },
+    {
+      "kind": "style",
+      "text": "All users · newest first · use Sort to reorder",
+      "prop": "position",
+      "mockup": "33,618",
+      "built": "33,641"
+    },
+    {
+      "kind": "missing",
+      "text": "Sort: Date, newest first ▾",
+      "mockup": "button at 33,697"
+    },
+    {
+      "kind": "missing",
+      "text": "Sat 19 Dec 2026 · a91d04b7…",
+      "mockup": "div at 33,755"
+    },
+    {
+      "kind": "missing",
+      "text": "a91d04b7…",
+      "mockup": "span at 138,755"
+    },
+    {
+      "kind": "missing",
+      "text": "Release window on call",
+      "mockup": "div at 33,772"
+    },
+    {
+      "kind": "missing",
+      "text": "2.00 h",
+      "mockup": "div at 315,755"
+    },
+    {
+      "kind": "missing",
+      "text": "Fri 18 Dec 2026 · e04a6d93…",
+      "mockup": "div at 33,814"
+    },
+    {
+      "kind": "missing",
+      "text": "e04a6d93…",
+      "mockup": "span at 138,814"
+    },
+    {
+      "kind": "missing",
+      "text": "Support rota",
+      "mockup": "div at 33,831"
+    },
+    {
+      "kind": "style",
+      "text": "4.00 h",
+      "prop": "position",
+      "mockup": "315,814",
+      "built": "315,753"
+    },
+    {
+      "kind": "missing",
+      "text": "Fri 18 Dec 2026 · c7e5b2f0…",
+      "mockup": "div at 33,872"
+    },
+    {
+      "kind": "missing",
+      "text": "c7e5b2f0…",
+      "mockup": "span at 138,872"
+    },
+    {
+      "kind": "missing",
+      "text": "Pairing on chart holiday markers",
+      "mockup": "div at 33,890"
+    },
+    {
+      "kind": "missing",
+      "text": "7.50 h",
+      "mockup": "div at 315,872"
+    },
+    {
+      "kind": "missing",
+      "text": "Fri 18 Dec 2026 · a91d04b7…",
+      "mockup": "div at 33,931"
+    },
+    {
+      "kind": "missing",
+      "text": "Code review — holidays client",
+      "mockup": "div at 33,949"
+    },
+    {
+      "kind": "missing",
+      "text": "7.00 h",
+      "mockup": "div at 315,931"
+    },
+    {
+      "kind": "missing",
+      "text": "Fri 18 Dec 2026 · 3f2c9a1e…",
+      "mockup": "div at 33,990"
+    },
+    {
+      "kind": "missing",
+      "text": "3f2c9a1e…",
+      "mockup": "span at 138,990"
+    },
+    {
+      "kind": "missing",
+      "text": "Sprint planning and backlog grooming",
+      "mockup": "div at 33,1007"
+    },
+    {
+      "kind": "missing",
+      "text": "6.50 h",
+      "mockup": "div at 315,990"
+    },
+    {
+      "kind": "missing",
+      "text": "1–5 of 206",
+      "mockup": "span at 33,1064"
+    },
+    {
+      "kind": "missing",
+      "text": "‹",
+      "mockup": "button at 261,1051"
+    },
+    {
+      "kind": "missing",
+      "text": "›",
+      "mockup": "button at 313,1051"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "93,1136",
+      "built": "93,2189"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 276,1136"
+    },
+    {
+      "kind": "style",
+      "text": "Review",
+      "prop": "size",
+      "mockup": "12px",
+      "built": "14px"
+    },
+    {
+      "kind": "style",
+      "text": "Review",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Review",
+      "prop": "color",
+      "mockup": "rgb(22, 63, 120)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Review",
+      "prop": "box",
+      "mockup": "130x59",
+      "built": "324x21"
+    },
+    {
+      "kind": "style",
+      "text": "Review",
+      "prop": "position",
+      "mockup": "260,781",
+      "built": "33,774"
+    },
+    {
+      "kind": "extra",
+      "text": "A",
+      "built": "button at 334,8"
+    },
+    {
+      "kind": "extra",
+      "text": "5",
+      "built": "tspan at 83,479"
+    },
+    {
+      "kind": "extra",
+      "text": "15",
+      "built": "tspan at 76,401"
+    },
+    {
+      "kind": "extra",
+      "text": "20",
+      "built": "tspan at 76,362"
+    },
+    {
+      "kind": "extra",
+      "text": "Tue 15 Dec 2026: 16 hours",
+      "built": "li at 33,570"
+    },
+    {
+      "kind": "extra",
+      "text": "Thu 17 Dec 2026: 5 hours",
+      "built": "li at 33,590"
+    },
+    {
+      "kind": "extra",
+      "text": "Fri 18 Dec 2026: 12 hours",
+      "built": "li at 33,610"
+    },
+    {
+      "kind": "extra",
+      "text": "Sat 19 Dec 2026: 14 hours",
+      "built": "li at 33,630"
+    },
+    {
+      "kind": "extra",
+      "text": "Everyone's entries",
+      "built": "h2 at 33,620"
+    },
+    {
+      "kind": "extra",
+      "text": "on",
+      "built": "input at 169,631"
+    },
+    {
+      "kind": "extra",
+      "text": "Sort: Date, newest first",
+      "built": "div at 33,693"
+    },
+    {
+      "kind": "extra",
+      "text": "entryDate,desc",
+      "built": "input at 33,709"
+    },
+    {
+      "kind": "extra",
+      "text": "Sat 19 Dec 2026 · admin-qa",
+      "built": "p at 33,753"
+    },
+    {
+      "kind": "extra",
+      "text": "3.00 h",
+      "built": "p at 315,816"
+    },
+    {
+      "kind": "extra",
+      "text": "Report",
+      "built": "p at 33,837"
+    },
+    {
+      "kind": "extra",
+      "text": "Sat 19 Dec 2026 · reader-qa",
+      "built": "p at 33,879"
+    },
+    {
+      "kind": "extra",
+      "text": "Fri 18 Dec 2026 · admin-qa",
+      "built": "p at 33,1257"
+    },
+    {
+      "kind": "extra",
+      "text": "6.00 h",
+      "built": "p at 315,1257"
+    },
+    {
+      "kind": "extra",
+      "text": "Design",
+      "built": "p at 33,1278"
+    },
+    {
+      "kind": "extra",
+      "text": "Fri 18 Dec 2026 · reader-qa",
+      "built": "p at 33,1320"
+    },
+    {
+      "kind": "extra",
+      "text": "Thu 17 Dec 2026 · admin-qa",
+      "built": "p at 33,1509"
+    },
+    {
+      "kind": "extra",
+      "text": "2.50 h",
+      "built": "p at 315,1509"
+    },
+    {
+      "kind": "extra",
+      "text": "Standup",
+      "built": "p at 33,1530"
+    },
+    {
+      "kind": "extra",
+      "text": "Thu 17 Dec 2026 · reader-qa",
+      "built": "p at 33,1572"
+    },
+    {
+      "kind": "extra",
+      "text": "Tue 15 Dec 2026 · admin-qa",
+      "built": "p at 33,1761"
+    },
+    {
+      "kind": "extra",
+      "text": "8.00 h",
+      "built": "p at 315,1761"
+    },
+    {
+      "kind": "extra",
+      "text": "Build",
+      "built": "p at 33,1782"
+    },
+    {
+      "kind": "extra",
+      "text": "Tue 15 Dec 2026 · reader-qa",
+      "built": "p at 33,1824"
+    },
+    {
+      "kind": "extra",
+      "text": "1–20 of 20",
+      "built": "span at 33,2017"
+    },
+    {
+      "kind": "extra",
+      "text": "Previous page",
+      "built": "button at 173,2010"
+    },
+    {
+      "kind": "extra",
+      "text": "Next page",
+      "built": "button at 280,2010"
+    },
+    {
+      "kind": "extra",
+      "text": "Weeks run Monday to Sunday. Lock a week stops anyone adding or changing entries dated in it.",
+      "built": "div at 67,2077"
+    }
+  ]
+}

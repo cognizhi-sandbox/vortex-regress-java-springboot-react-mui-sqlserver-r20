@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -15,7 +16,9 @@ import java.time.LocalDate;
  * schema: regenerate db/schema.sql.
  */
 @Entity
-@Table(name = "time_entries")
+@Table(
+    name = "time_entries",
+    indexes = @Index(name = "ix_time_entries_user_date", columnList = "user_id, entry_date"))
 public class TimeEntry {
 
   @Id

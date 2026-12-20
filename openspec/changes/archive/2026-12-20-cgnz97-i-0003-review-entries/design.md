@@ -53,3 +53,16 @@
 ### Stack choices
 
 - MUI X Data Grid 9.19.0 and MUI X Charts 9.19.0; Spring Data JPA 4.2.0 with Hibernate ORM 7.4.15.Final over SQL Server 2022; Spring Security 7.2.0 with `@PreAuthorize`; Spring RestClient 7.1.0; WireMock 3.13.2 for the Holidays client tests; TanStack Query 5.108.7 and Zod 4.6.7.
+
+## Spec discrepancies
+
+Found by reading the code on the sprint branch; the delta spec is not edited.
+- D1: this design names table `locked_weeks`; the code from the previous sprint has entity `LockedWeek` on table `locked_week` (column `week_start` only), read by `TimeEntryService.requireUnlocked`. Keep the existing table name, add `locked_by` and `locked_at` columns, and do not create a second table.
+- D2: this design adds `AuditRecord` in `audit_records` (actor, action, week start); the code already has `AuditRecord` in `audit_record` keyed by `entry_id` (not null). Add a separate lock-audit entity or make the existing one fit without breaking entry audit; record the choice in the PR. The lock must still write its audit row inside `usp_lock_week`.
+- D3: the lock check exists in Java today; this design adds a database trigger. Keep both; the trigger is the guarantee and its error must map to the existing 409 week-locked problem response.
+- D4: `frontend/src/pages/ReviewEntriesPage.tsx` already exists and calls a `time-entries` path that no endpoint serves; it is replaced, not extended.
+- D5: the design does not name the country claim. Use a setting `app.country-claim` (default `country`), alongside `app.default-country`.
+
+## Phases
+
+1. Data model and procedure, schema regenerated. 2. Backend endpoints and Holidays client. 3. Frontend page. 4. Test harness: JUnit slice and sign-in tests, WireMock for holidays.v3, Vitest, Playwright spec in `e2e/` citing case keys; the contract stub for holidays.v3 runs at the merge gate. CI phase: not needed, `.github/workflows/ci.yml` already runs on pushes and pull requests to `vortex/**`.

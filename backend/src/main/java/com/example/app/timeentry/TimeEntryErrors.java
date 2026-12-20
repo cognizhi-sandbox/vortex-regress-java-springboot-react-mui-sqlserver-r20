@@ -14,7 +14,13 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 /** Every error of the time-entry endpoints is RFC 9457 problem details carrying the request id. */
-@RestControllerAdvice(assignableTypes = TimeEntryController.class)
+@RestControllerAdvice(
+    assignableTypes = {
+      TimeEntryController.class,
+      com.example.app.entry.EntryController.class,
+      com.example.app.entry.DailyTotalsController.class,
+      com.example.app.week.WeekLockController.class
+    })
 public class TimeEntryErrors extends ResponseEntityExceptionHandler {
 
   @ExceptionHandler(TimeEntryException.class)

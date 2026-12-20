@@ -1,0 +1,221 @@
+{
+  "key": "CGNZ97-MCK-23",
+  "mockup": "artifacts/CGNZ97-S-0003/design/default-review-entries-empty-and-holidays-unavailable.html",
+  "url": "http://localhost:5181/review-entries",
+  "width": 1440,
+  "at": "2026-12-20T07:21:12.408Z",
+  "pixelDifference": 0.0777,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "SW",
+      "mockup": "span at 1091,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Sam Whitaker",
+      "mockup": "div at 1133,18"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "position",
+      "mockup": "1223,17",
+      "built": "1293,19"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "108x36",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1308,10",
+      "built": "1358,10"
+    },
+    {
+      "kind": "style",
+      "text": "Your entries, newest first, and your total hours per day.",
+      "prop": "box",
+      "mockup": "919x20",
+      "built": "1104x20"
+    },
+    {
+      "kind": "missing",
+      "text": "STATE · NO ENTRIES YET",
+      "mockup": "div at 272,158"
+    },
+    {
+      "kind": "style",
+      "text": "No entries yet",
+      "prop": "position",
+      "mockup": "775,301",
+      "built": "775,312"
+    },
+    {
+      "kind": "missing",
+      "text": "STATE · PUBLIC HOLIDAYS UNAVAILABLE",
+      "mockup": "div at 272,505"
+    },
+    {
+      "kind": "missing",
+      "text": "Your hours per day",
+      "mockup": "h2 at 289,548"
+    },
+    {
+      "kind": "missing",
+      "text": "26 Oct – 20 Dec 2026",
+      "mockup": "div at 289,571"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "1312,559",
+      "built": "541,151"
+    },
+    {
+      "kind": "missing",
+      "text": "Public holidays couldn’t be loaded",
+      "mockup": "div at 336,613"
+    },
+    {
+      "kind": "missing",
+      "text": "Your hours are shown, but holidays aren’t marked this time. They’ll appear the next time the page loads.",
+      "mockup": "div at 336,634"
+    },
+    {
+      "kind": "missing",
+      "text": "0",
+      "mockup": "text at 310,846"
+    },
+    {
+      "kind": "missing",
+      "text": "2",
+      "mockup": "text at 310,816"
+    },
+    {
+      "kind": "missing",
+      "text": "4",
+      "mockup": "text at 310,785"
+    },
+    {
+      "kind": "missing",
+      "text": "6",
+      "mockup": "text at 310,755"
+    },
+    {
+      "kind": "missing",
+      "text": "8",
+      "mockup": "text at 310,724"
+    },
+    {
+      "kind": "missing",
+      "text": "10",
+      "mockup": "text at 304,694"
+    },
+    {
+      "kind": "missing",
+      "text": "26 Oct",
+      "mockup": "text at 324,860"
+    },
+    {
+      "kind": "missing",
+      "text": "2 Nov",
+      "mockup": "text at 453,860"
+    },
+    {
+      "kind": "missing",
+      "text": "9 Nov",
+      "mockup": "text at 581,860"
+    },
+    {
+      "kind": "missing",
+      "text": "16 Nov",
+      "mockup": "text at 709,860"
+    },
+    {
+      "kind": "missing",
+      "text": "23 Nov",
+      "mockup": "text at 838,860"
+    },
+    {
+      "kind": "missing",
+      "text": "30 Nov",
+      "mockup": "text at 967,860"
+    },
+    {
+      "kind": "missing",
+      "text": "7 Dec",
+      "mockup": "text at 1095,860"
+    },
+    {
+      "kind": "missing",
+      "text": "14 Dec",
+      "mockup": "text at 1223,860"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "353,935",
+      "built": "353,869"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1372,935"
+    },
+    {
+      "kind": "extra",
+      "text": "E",
+      "built": "div at 1188,12"
+    },
+    {
+      "kind": "extra",
+      "text": "empty-qa",
+      "built": "p at 1230,18"
+    },
+    {
+      "kind": "extra",
+      "text": "Date",
+      "built": "div at 282,151"
+    },
+    {
+      "kind": "extra",
+      "text": "Sort Date in ascending order",
+      "built": "button at 309,145"
+    },
+    {
+      "kind": "extra",
+      "text": "Note",
+      "built": "div at 592,151"
+    }
+  ]
+}
