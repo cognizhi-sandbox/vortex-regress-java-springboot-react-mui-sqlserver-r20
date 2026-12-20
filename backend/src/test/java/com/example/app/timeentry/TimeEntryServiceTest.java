@@ -50,7 +50,7 @@ class TimeEntryServiceTest {
 
   @Test
   void aRepeatedKeyReturnsTheStoredEntryAndCreatesNothing() {
-    String key = "123e4567-e89b-12d3-a456-426614174000";
+    String key = java.util.UUID.randomUUID().toString();
     TimeEntry stored = new TimeEntry("u", LocalDate.parse("2026-10-07"), new BigDecimal("2"), "n");
     org.springframework.test.util.ReflectionTestUtils.setField(stored, "id", 9L);
     given(keys.findByUserIdAndKeyValue("u", key)).willReturn(Optional.of(new IdempotencyKey("u", key, 9L)));
