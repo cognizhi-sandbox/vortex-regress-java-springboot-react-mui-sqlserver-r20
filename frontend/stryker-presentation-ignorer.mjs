@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Stryker ignores the constant values inside a style prop (`sx`, `style`, `className`): a fixed
 // style changes only how a page looks, which no unit test can observe, so its mutants would count
 // as survivors against the project's mutation floor without saying anything about its tests. Only

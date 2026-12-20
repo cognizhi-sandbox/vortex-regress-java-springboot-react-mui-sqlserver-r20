@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { fireEvent, render, screen } from "@testing-library/react";
 import { User as OidcUser } from "oidc-client-ts";
 import type { ReactNode } from "react";

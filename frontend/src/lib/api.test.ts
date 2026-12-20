@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { User as OidcUser } from "oidc-client-ts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ZodError } from "zod";

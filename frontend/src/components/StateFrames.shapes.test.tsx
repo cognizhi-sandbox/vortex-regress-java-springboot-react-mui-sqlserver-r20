@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { ThemeProvider } from "@mui/material/styles";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
