@@ -11,6 +11,7 @@ test.describe("holidays.v3 contract", () => {
     expect(res.status()).toBe(200);
     const body = await res.json();
     expect(Array.isArray(body)).toBe(true);
+    expect(body.length).toBeGreaterThan(0);
     for (const h of body) {
       expect(typeof h.date).toBe("string");
       expect(h.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
