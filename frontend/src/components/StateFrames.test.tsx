@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
 import { EmptyFrame, ErrorFrame, LoadingFrame } from "./StateFrames";
@@ -14,7 +15,9 @@ describe("StateFrames", () => {
   it("[CGNZ97-C-0007] renders the shared error frame and Retry calls back", () => {
     const onRetry = vi.fn<() => void>();
     render(
-      <ErrorFrame title="We couldn't load your entries" hint="Try again." onRetry={onRetry} />,
+      <MemoryRouter>
+        <ErrorFrame title="We couldn't load your entries" hint="Try again." onRetry={onRetry} />
+      </MemoryRouter>,
     );
     expect(screen.getByTestId("error-frame").getAttribute("role")).toBe("alert");
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
@@ -23,6 +26,6 @@ describe("StateFrames", () => {
 
   it("renders a labelled loading frame", () => {
     render(<LoadingFrame label="Loading your entries" />);
-    expect(screen.getByRole("progressbar", { name: "Loading your entries" })).toBeDefined();
+    expect(screen.getByRole("status", { name: "Loading your entries" })).toBeDefined();
   });
 });

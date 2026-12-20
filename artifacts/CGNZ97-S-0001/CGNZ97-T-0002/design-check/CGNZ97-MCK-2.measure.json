@@ -1,0 +1,170 @@
+{
+  "key": "CGNZ97-MCK-2",
+  "mockup": "artifacts/CGNZ97-S-0001/design/mobile-landing-page-mobile.html",
+  "url": "http://localhost:5190/",
+  "width": 390,
+  "at": "2026-12-20T04:14:29.777Z",
+  "pixelDifference": 0.1529,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "button at 314,6"
+    },
+    {
+      "kind": "missing",
+      "text": "Welcome, Priya",
+      "mockup": "h1 at 16,72"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "color",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "background",
+      "mockup": "rgb(30, 90, 168)",
+      "built": "rgb(255, 255, 255)"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "radius",
+      "mockup": "8px",
+      "built": "0px"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "box",
+      "mockup": "358x44",
+      "built": "136x19"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "position",
+      "mockup": "16,136",
+      "built": "89,180"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note.",
+      "prop": "position",
+      "mockup": "33,265",
+      "built": "37,222"
+    },
+    {
+      "kind": "style",
+      "text": "Date, hours and a note, then Save",
+      "prop": "position",
+      "mockup": "47,317",
+      "built": "51,274"
+    },
+    {
+      "kind": "style",
+      "text": "Hours above 0 and up to 24; no future dates",
+      "prop": "position",
+      "mockup": "47,344",
+      "built": "51,300"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "position",
+      "mockup": "85,451",
+      "built": "89,420"
+    },
+    {
+      "kind": "style",
+      "text": "See your entries newest first and your total hours per day.",
+      "prop": "position",
+      "mockup": "33,494",
+      "built": "37,462"
+    },
+    {
+      "kind": "style",
+      "text": "Sortable table of your entries",
+      "prop": "position",
+      "mockup": "47,547",
+      "built": "51,514"
+    },
+    {
+      "kind": "style",
+      "text": "Chart of hours per day, with public holidays marked",
+      "prop": "position",
+      "mockup": "47,573",
+      "built": "51,540"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 43,643"
+    },
+    {
+      "kind": "missing",
+      "text": "Switch to Everyone’s entries and lock finished weeks",
+      "mockup": "span at 113,634"
+    },
+    {
+      "kind": "style",
+      "text": "Weeks run Monday to Sunday",
+      "prop": "position",
+      "mockup": "63,758",
+      "built": "63,666"
+    },
+    {
+      "kind": "style",
+      "text": "You can change the hours and note of your own entries until an Admin locks that week. After that, nobody can add or change entries dated in it.",
+      "prop": "position",
+      "mockup": "63,780",
+      "built": "63,688"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 93,906"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 276,906"
+    },
+    {
+      "kind": "extra",
+      "text": "Account menu",
+      "built": "button at 334,8"
+    },
+    {
+      "kind": "extra",
+      "text": "Welcome",
+      "built": "h1 at 16,73"
+    }
+  ]
+}

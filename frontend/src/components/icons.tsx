@@ -67,3 +67,18 @@ export function RetryIcon(props: SvgIconProps) {
 export function AreaIcon({ areaKey, ...props }: SvgIconProps & { areaKey: string }) {
   return areaKey === "review-entries" ? <ChartIcon {...props} /> : <ClockIcon {...props} />;
 }
+export function InfoIcon(props: SvgIconProps) {
+  return (
+    <SvgIcon {...props}>
+      <circle {...stroke} cx="12" cy="12" r="9" />
+      <path {...stroke} d="M12 11v5M12 8h.01" />
+    </SvgIcon>
+  );
+}
+export function PlusIcon(props: SvgIconProps) {
+  return (
+    <SvgIcon {...props}>
+      <path {...stroke} d="M12 5v14M5 12h14" />
+    </SvgIcon>
+  );
+}

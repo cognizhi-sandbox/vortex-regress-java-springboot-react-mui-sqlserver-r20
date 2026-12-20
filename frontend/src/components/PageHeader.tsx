@@ -19,23 +19,47 @@ export function PageHeader({
   return (
     <Box sx={{ mb: 3 }}>
       {crumbs && (
-        <Typography variant="caption" color="text.secondary" component="div" sx={{ mb: 1 }}>
+        <Typography
+          variant="caption"
+          component="div"
+          sx={{ color: "text.secondary", mb: 1, display: { xs: "none", md: "flex" }, gap: 0.75 }}
+        >
           <Link component={RouterLink} to="/" color="inherit" underline="hover">
             Home
-          </Link>{" "}
-          / {title}
+          </Link>
+          <span>/</span>
+          <span>{title}</span>
         </Typography>
       )}
-      <Box sx={{ display: "flex", alignItems: "flex-start", gap: 2 }}>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: { xs: "column", md: "row" },
+          alignItems: { md: "flex-start" },
+          gap: { xs: 1.5, md: 2 },
+        }}
+      >
         <Box sx={{ flex: 1 }}>
-          <Typography variant="h1" sx={{ fontSize: 24, lineHeight: 1.25 }}>
+          <Typography variant="h1" sx={{ fontSize: { xs: 22, md: 24 }, lineHeight: 1.25 }}>
             {title}
           </Typography>
-          <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+          <Typography variant="body2" sx={{ color: "text.secondary", mt: 0.5 }}>
             {description}
           </Typography>
         </Box>
-        {action}
+        {action !== undefined && (
+          <Box
+            sx={{
+              width: { xs: "100%", md: "auto" },
+              "& .MuiButton-root": {
+                width: { xs: "100%", md: "auto" },
+                height: { xs: 44, md: 36 },
+              },
+            }}
+          >
+            {action}
+          </Box>
+        )}
       </Box>
     </Box>
   );

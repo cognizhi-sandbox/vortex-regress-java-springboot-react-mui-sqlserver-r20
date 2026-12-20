@@ -2,6 +2,8 @@
 export interface PrimaryArea {
   key: string;
   label: string;
+  /** The label under the icon in the bottom navigation of a narrow window. */
+  shortLabel: string;
   path: string;
   description: string;
   points: string[];
@@ -12,6 +14,7 @@ export const primaryAreas: PrimaryArea[] = [
   {
     key: "record-time-entry",
     label: "Record a time entry",
+    shortLabel: "Record",
     path: "/record-time-entry",
     description: "Log the hours you worked on a date, with a short note.",
     points: ["Date, hours and a note, then Save", "Hours above 0 and up to 24; no future dates"],
@@ -19,6 +22,7 @@ export const primaryAreas: PrimaryArea[] = [
   {
     key: "review-entries",
     label: "Review entries",
+    shortLabel: "Review",
     path: "/review-entries",
     description: "See your entries newest first and your total hours per day.",
     points: [

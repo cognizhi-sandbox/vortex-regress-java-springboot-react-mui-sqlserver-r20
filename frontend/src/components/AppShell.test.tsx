@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -21,7 +22,11 @@ function shell() {
   const router = createMemoryRouter([
     { element: <AppShell />, children: [{ path: "/", element: <p>Home page</p> }] },
   ]);
-  return render(<RouterProvider router={router} />);
+  return render(
+    <QueryClientProvider client={new QueryClient()}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>,
+  );
 }
 
 describe("AppShell", () => {
@@ -44,6 +49,24 @@ describe("AppShell", () => {
     expect(screen.getByRole("navigation")).toBeDefined();
     expect(screen.getByRole("contentinfo")).toBeDefined();
     expect(within(screen.getByRole("main")).getByText("Home page")).toBeDefined();
+  });
+
+  it("puts the navigation along the bottom of a narrow window", () => {
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn((query: string) => ({
+        matches: false,
+        media: query,
+        addEventListener: vi.fn<() => void>(),
+        removeEventListener: vi.fn<() => void>(),
+      })),
+    );
+    shell();
+    const nav = within(screen.getByRole("navigation"));
+    expect(nav.getByRole("link", { name: "Home" }).getAttribute("href")).toBe("/");
+    expect(nav.getByRole("link", { name: "Review" }).getAttribute("href")).toBe("/review-entries");
+    fireEvent.click(screen.getByRole("button", { name: "Account menu" }));
+    expect(screen.getByRole("menuitem", { name: "Account" })).toBeDefined();
   });
 
   it("[CGNZ97-C-0003] lists Home and every primary area in the navigation", () => {
