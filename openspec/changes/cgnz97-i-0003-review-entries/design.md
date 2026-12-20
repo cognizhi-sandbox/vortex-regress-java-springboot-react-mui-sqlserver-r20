@@ -11,10 +11,12 @@
 - Frontend: a review page behind `RequireSignIn` with a MUI X Data Grid (newest first, sortable, server-side paging), a MUI X Chart of daily totals with holiday markers, an "Everyone's entries" switch shown only to Admins, and a lock-week action for Admins. Data goes through `apiFetch()` and TanStack Query with Zod schemas.
 
 ## Data
+
 - View `v_daily_hours` (user, date, total hours) in `db/objects.sql`.
 - Entity `LockedWeek` (week start date, locked by, locked at) in `locked_weeks`; the schema is regenerated into `db/schema.sql`.
-- Procedure `usp_lock_week` in `db/objects.sql`, qualified with `{schema}`.
-- A database trigger or the save path rejects inserts and updates of entries dated in a locked week, for every user, Admins included, answered as a problem-details error. Locking writes an audit record.
+- Entity `AuditRecord` (id, actor user id, action, subject, week start date, occurred at) in table `audit_records`, the audit store for locking; the schema is regenerated into `db/schema.sql`. The application's database account has insert-only rights on `audit_records` (no update, no delete), and each row is also written to the log stream of the hosting platform.
+- Procedure `usp_lock_week` in `db/objects.sql`, qualified with `{schema}`. It writes the `locked_weeks` row and the `audit_records` row in one transaction, so both are committed or both are rolled back. No code path locks a week except this procedure, so the audit record cannot be skipped.
+- A database trigger on the entries table rejects inserts and updates of entries dated in a locked week, for every user, Admins included. It runs in the saving transaction, so the check and the write are atomic. The rejection is answered as a problem-details error.
 
 ## Interfaces
 - Holidays: holidays.v3, `GET /api/v3/PublicHolidays/{year}/{countryCode}`.
