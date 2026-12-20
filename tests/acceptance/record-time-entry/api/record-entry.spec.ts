@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import type { Server } from "node:http";
 import { resolve } from "node:path";
@@ -163,34 +164,25 @@ test("[CGNZ97-C-0029] exactly one structured log line is written for a save", as
 });
 
 // case: CGNZ97-C-0030@v1
-// The suite has no SQL client (no SQL Server driver or sqlcmd in the acceptance runner), so a direct
-// INSERT and UPDATE cannot be run. The test checks that the database itself carries a trigger on the
-// entries table for INSERT and UPDATE that rewrites note, and that the API path yields the tidied note.
-test("[CGNZ97-C-0030] the note '  worked   on  report  ' is stored as 'worked on report' on insert and on update", async ({
-  request,
-}) => {
-  const objects = dbFile("objects.sql");
-  const trigger = objects
-    .split(/^\s*GO\s*$/im)
-    .find((st) => /create\s+trigger/i.test(st) && /\bnote\b/i.test(st) && /time_?entr/i.test(st));
-  expect(trigger, "objects.sql defines a trigger on the time entries table that rewrites note").toBeDefined();
-  expect(trigger).toMatch(/after\s+[^\n]*insert/i);
-  expect(trigger).toMatch(/after\s+[^\n]*update/i);
-  expect(trigger).toMatch(/update\s+[\s\S]*set\s+note\s*=/i);
-
-  const t = token({ sub: newUser("reader"), roles: ["Reader"] });
-  const messy = "  worked   on  report  ";
-  const first = await mustSave(request, t, { date: OPEN_DATE, hours: 1, note: messy });
-  const second = await mustSave(request, t, { date: OPEN_DATE, hours: 2, note: "placeholder" });
-  const upd = await request.put(`/api/time-entries/${second.id}`, {
-    headers: auth(t),
-    data: { date: OPEN_DATE, hours: 2, note: messy },
+// The case inserts and updates rows by SQL. sql/Sql.java does that against the application's own
+// database (DATABASE_URL), using the SQL Server JDBC driver the backend already ships, and reports
+// the stored note after the INSERT and after the UPDATE.
+test("[CGNZ97-C-0030] the note '  worked   on  report  ' is stored as 'worked on report' on insert and on update", () => {
+  const raw = "  worked   on  report  ";
+  const jar = execFileSync("bash", [
+    "-c",
+    'ls "$HOME"/.m2/repository/com/microsoft/sqlserver/mssql-jdbc/*/mssql-jdbc-*.jar | head -1',
+  ])
+    .toString()
+    .trim();
+  expect(jar, "the SQL Server JDBC driver is in the local Maven repository").not.toEqual("");
+  const out = execFileSync("java", ["-cp", jar, resolve(process.cwd(), "tests/acceptance/record-time-entry/sql/Sql.java"), raw, raw], {
+    encoding: "utf8",
   });
-  expect(upd.status()).toBeLessThan(300);
-
-  const rows = await listEntries(request, t);
-  expect(rows.map((r) => r.note).sort()).toEqual(["worked on report", "worked on report"]);
-  expect(first.id).not.toEqual(second.id);
+  expect(out.split("\n").filter(Boolean)).toEqual([
+    "inserted=worked on report",
+    "updated=worked on report",
+  ]);
 });
 
 // case: CGNZ97-C-0031@v1
