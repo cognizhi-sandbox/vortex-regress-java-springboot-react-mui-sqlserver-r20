@@ -9,13 +9,20 @@
 | UI components            | MUI, MUI X Data Grid and Charts                                                                                                                                                                                                               |
 | Backend framework        | Spring Boot 4 (Spring MVC, embedded Tomcat), Jakarta Bean Validation (Hibernate Validator)                                                                                                                                                    |
 | Data access              | Spring Data JPA with Hibernate ORM and HikariCP                                                                                                                                                                                               |
-| Database                 | PostgreSQL 16 or SQL Server 2022 (the `database` option)                                                                                                                                                                                      |
+| Database                 | SQL Server 2022                                                                                                                                                                                                                               |
 | Identity and security    | Sign-in with an OpenID Connect provider (Microsoft Entra ID preset): oidc-client-ts and react-oidc-context in the browser (authorization code with PKCE), Spring Security as an OAuth 2.0 resource server checking issuer, audience and roles |
 | Integration and services | REST and JSON; the OpenAPI 3.1 contract from springdoc-openapi; Spring's RestClient for outside services                                                                                                                                      |
 | Build and packaging      | Maven (wrapper), npm, Vite, Oxlint, a Docker image                                                                                                                                                                                            |
 | Testing                  | JUnit, Mockito, Spring Boot Test, WireMock, Vitest, Testing Library, Playwright, PIT, Stryker                                                                                                                                                 |
 | Hosting and delivery     | GitHub Actions; the image runs wherever a container runs                                                                                                                                                                                      |
 | Observability            | Spring Boot Actuator, Micrometer with its Prometheus registry, JSON logs (Logback, Elastic Common Schema)                                                                                                                                     |
+
+## Topology
+
+Users use the React web app, which calls the Spring Boot API and signs users in at Contoso Entra ID
+(OpenID Connect). The API reads and writes SQL Server, fetches the provider's signing keys, and calls
+two outside systems through their contracts: Holidays (`holidays.v3`) and Notification
+(`notification.v1`).
 
 ## Data flow
 
@@ -54,3 +61,9 @@ served carries its `trace.id` (`TraceIdFilter`: the caller's `traceparent` trace
 one, answered in `X-Trace-Id`). The image serves the built frontend; a path under `assets/` or with
 a dot is a file, any other path not under `/api`, `/actuator` or `/v3` loads the page
 (`SpaController`).
+
+## Key Decisions
+
+- One shell, one navigation: every page renders in the shared layout, and a new primary area adds one
+  entry to the single `primaryAreas` list, never its own menu or state screens. Authored in change
+  `cgnz97-i-0001-bootstrap-landing-page-and`.
