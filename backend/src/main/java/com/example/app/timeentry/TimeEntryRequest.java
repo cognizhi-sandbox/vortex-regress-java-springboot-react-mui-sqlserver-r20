@@ -1,6 +1,5 @@
 package com.example.app.timeentry;
 
-import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
@@ -18,8 +17,10 @@ public record TimeEntryRequest(
         BigDecimal hours,
     @Size(max = 500, message = "Note must be at most 500 characters.") String note) {
 
-  /** Date is not in the future anywhere: the furthest-ahead time zone (UTC+14) sets today. */
-  @AssertTrue(message = "Date can’t be in the future.")
+  /**
+   * Date is not in the future anywhere: the furthest-ahead time zone (UTC+14) sets today. Checked by
+   * the service after the locked-week check, so a date in a locked week answers the lock first.
+   */
   public boolean isDateNotInFuture() {
     return date == null || !date.isAfter(LocalDate.now(ZoneOffset.ofHours(14)));
   }

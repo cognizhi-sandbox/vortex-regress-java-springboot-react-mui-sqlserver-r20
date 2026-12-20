@@ -82,3 +82,20 @@ export function PlusIcon(props: SvgIconProps) {
     </SvgIcon>
   );
 }
+
+export function LockIcon(props: SvgIconProps) {
+  return (
+    <SvgIcon {...props}>
+      <rect {...stroke} x="5" y="11" width="14" height="10" rx="2" />
+      <path {...stroke} d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </SvgIcon>
+  );
+}
+
+export function CloseIcon(props: SvgIconProps) {
+  return (
+    <SvgIcon {...props}>
+      <path {...stroke} d="M6 6l12 12M18 6 6 18" />
+    </SvgIcon>
+  );
+}

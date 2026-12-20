@@ -10,6 +10,8 @@ import java.util.Optional;
 import java.util.regex.Pattern;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.core.NestedExceptionUtils;
+import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,6 +28,9 @@ public class TimeEntryService {
 
   private static final Logger LOG = LoggerFactory.getLogger(TimeEntryService.class);
   private static final Pattern KEY = Pattern.compile("^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$");
+
+  /** The text of the trigger's error in db/objects.sql. */
+  static final String LOCKED_MARKER = "week is locked";
 
   /** An answer: the entry, and whether this call created it. */
   public record Saved(TimeEntryView entry, boolean created) {}
@@ -74,7 +79,8 @@ public class TimeEntryService {
       }
     }
     requireUnlocked(req.date());
-    TimeEntry entry = entries.saveAndFlush(new TimeEntry(userId, req.date(), req.hours(), req.note()));
+    requireNotFuture(req);
+    TimeEntry entry = flushed(new TimeEntry(userId, req.date(), req.hours(), req.note()));
     em.refresh(entry);
     if (idempotencyKey != null) {
       keys.save(new IdempotencyKey(userId, idempotencyKey, entry.getId()));
@@ -94,14 +100,36 @@ public class TimeEntryService {
             .orElseThrow(() -> new TimeEntryException(HttpStatus.NOT_FOUND, "No such time entry."));
     requireUnlocked(entry.getEntryDate());
     requireUnlocked(req.date());
+    requireNotFuture(req);
     String before = describe(entry);
     entry.set(req.date(), req.hours(), req.note());
-    entries.saveAndFlush(entry);
+    flushed(entry);
     em.refresh(entry);
     audit.write(userId, "update", entry.getId(), before, describe(entry), requestId);
     outbox.save(new PendingNotification(entry.getId(), userId, requestId, clock.instant()));
     afterCommit("update", entry, requestId);
     return TimeEntryView.of(entry);
+  }
+
+  /** Saves and flushes; the database trigger's locked-week refusal answers like the Java check. */
+  private TimeEntry flushed(TimeEntry entry) {
+    try {
+      return entries.saveAndFlush(entry);
+    } catch (DataAccessException e) {
+      Throwable root = NestedExceptionUtils.getMostSpecificCause(e);
+      if (root.getMessage() != null && root.getMessage().contains(LOCKED_MARKER)) {
+        throw new TimeEntryException(
+            HttpStatus.CONFLICT,
+            "The week of that date is locked, so no entry dated in it can be added or changed.");
+      }
+      throw e;
+    }
+  }
+
+  private static void requireNotFuture(TimeEntryRequest req) {
+    if (!req.isDateNotInFuture()) {
+      throw new TimeEntryException(HttpStatus.BAD_REQUEST, "Date can’t be in the future.");
+    }
   }
 
   private void requireUnlocked(LocalDate date) {

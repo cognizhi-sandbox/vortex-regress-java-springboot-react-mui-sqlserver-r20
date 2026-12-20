@@ -30,7 +30,7 @@ test("[CGNZ97-C-0008] a failed load shows the error frame in the shell, and Retr
   page,
 }) => {
   let failing = true;
-  await page.route(/\/api\/time-entries/, (route) =>
+  await page.route(/\/api\/entries/, (route) =>
     failing
       ? route.fulfill({ status: 500, contentType: "application/json", body: "{}" })
       : route.fulfill({ status: 200, contentType: "application/json", body: "[]" }),

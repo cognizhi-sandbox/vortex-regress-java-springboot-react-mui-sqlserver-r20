@@ -1,0 +1,719 @@
+{
+  "key": "CGNZ97-MCK-21",
+  "mockup": "artifacts/CGNZ97-S-0003/design/default-lock-a-week-confirm-and-result.html",
+  "url": "http://localhost:5181/review-entries",
+  "width": 1440,
+  "at": "2026-12-20T06:26:16.272Z",
+  "pixelDifference": 0.8387,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "span at 1133,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Raman",
+      "mockup": "div at 1175,18"
+    },
+    {
+      "kind": "style",
+      "text": "Admin",
+      "prop": "position",
+      "mockup": "1255,17",
+      "built": "1297,19"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1336,10",
+      "built": "1358,10"
+    },
+    {
+      "kind": "style",
+      "text": "Your hours per day, and the entries table for you or for everyone.",
+      "prop": "box",
+      "mockup": "792x20",
+      "built": "773x20"
+    },
+    {
+      "kind": "missing",
+      "text": "+ Record a time entry",
+      "mockup": "a at 1076,80"
+    },
+    {
+      "kind": "missing",
+      "text": "26 Oct – 20 Dec 2026",
+      "mockup": "div at 289,198"
+    },
+    {
+      "kind": "style",
+      "text": "0",
+      "prop": "position",
+      "mockup": "310,415",
+      "built": "339,395"
+    },
+    {
+      "kind": "style",
+      "text": "2",
+      "prop": "position",
+      "mockup": "310,381",
+      "built": "339,356"
+    },
+    {
+      "kind": "style",
+      "text": "4",
+      "prop": "position",
+      "mockup": "310,346",
+      "built": "339,317"
+    },
+    {
+      "kind": "style",
+      "text": "6",
+      "prop": "position",
+      "mockup": "310,312",
+      "built": "339,278"
+    },
+    {
+      "kind": "style",
+      "text": "8",
+      "prop": "position",
+      "mockup": "310,277",
+      "built": "339,240"
+    },
+    {
+      "kind": "missing",
+      "text": "10",
+      "mockup": "text at 304,243"
+    },
+    {
+      "kind": "missing",
+      "text": "Labour Day · 26 Oct",
+      "mockup": "text at 345,233"
+    },
+    {
+      "kind": "missing",
+      "text": "26 Oct",
+      "mockup": "text at 324,429"
+    },
+    {
+      "kind": "missing",
+      "text": "2 Nov",
+      "mockup": "text at 453,429"
+    },
+    {
+      "kind": "missing",
+      "text": "9 Nov",
+      "mockup": "text at 581,429"
+    },
+    {
+      "kind": "missing",
+      "text": "16 Nov",
+      "mockup": "text at 709,429"
+    },
+    {
+      "kind": "style",
+      "text": "23 Nov",
+      "prop": "position",
+      "mockup": "838,429",
+      "built": "446,409"
+    },
+    {
+      "kind": "style",
+      "text": "30 Nov",
+      "prop": "position",
+      "mockup": "967,429",
+      "built": "669,409"
+    },
+    {
+      "kind": "style",
+      "text": "7 Dec",
+      "prop": "position",
+      "mockup": "1095,429",
+      "built": "895,409"
+    },
+    {
+      "kind": "style",
+      "text": "14 Dec",
+      "prop": "position",
+      "mockup": "1223,429",
+      "built": "1113,409"
+    },
+    {
+      "kind": "missing",
+      "text": "Everyone’s entries",
+      "mockup": "h2 at 289,498"
+    },
+    {
+      "kind": "style",
+      "text": "User ID",
+      "prop": "box",
+      "mockup": "170x40",
+      "built": "39x17"
+    },
+    {
+      "kind": "style",
+      "text": "User ID",
+      "prop": "position",
+      "mockup": "289,550",
+      "built": "299,560"
+    },
+    {
+      "kind": "missing",
+      "text": "Date ↓",
+      "mockup": "th at 459,550"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "box",
+      "mockup": "610x40",
+      "built": "25x17"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "position",
+      "mockup": "749,550",
+      "built": "779,560"
+    },
+    {
+      "kind": "style",
+      "text": "a91d04b7…d118",
+      "prop": "box",
+      "mockup": "170x40",
+      "built": "91x17"
+    },
+    {
+      "kind": "style",
+      "text": "a91d04b7…d118",
+      "prop": "position",
+      "mockup": "289,590",
+      "built": "299,601"
+    },
+    {
+      "kind": "style",
+      "text": "Sat 19 Dec 2026",
+      "prop": "box",
+      "mockup": "180x40",
+      "built": "98x17"
+    },
+    {
+      "kind": "style",
+      "text": "Sat 19 Dec 2026",
+      "prop": "position",
+      "mockup": "459,590",
+      "built": "469,601"
+    },
+    {
+      "kind": "style",
+      "text": "2.00 h",
+      "prop": "box",
+      "mockup": "110x40",
+      "built": "39x17"
+    },
+    {
+      "kind": "style",
+      "text": "2.00 h",
+      "prop": "position",
+      "mockup": "639,590",
+      "built": "720,601"
+    },
+    {
+      "kind": "style",
+      "text": "Release window on call",
+      "prop": "box",
+      "mockup": "610x40",
+      "built": "590x40"
+    },
+    {
+      "kind": "style",
+      "text": "Release window on call",
+      "prop": "position",
+      "mockup": "749,590",
+      "built": "769,589"
+    },
+    {
+      "kind": "style",
+      "text": "e04a6d93…0b26",
+      "prop": "box",
+      "mockup": "170x40",
+      "built": "91x17"
+    },
+    {
+      "kind": "style",
+      "text": "e04a6d93…0b26",
+      "prop": "position",
+      "mockup": "289,630",
+      "built": "299,641"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 18 Dec 2026",
+      "prop": "box",
+      "mockup": "180x40",
+      "built": "98x17"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 18 Dec 2026",
+      "prop": "position",
+      "mockup": "459,630",
+      "built": "469,681"
+    },
+    {
+      "kind": "style",
+      "text": "4.00 h",
+      "prop": "box",
+      "mockup": "110x40",
+      "built": "39x17"
+    },
+    {
+      "kind": "style",
+      "text": "4.00 h",
+      "prop": "position",
+      "mockup": "639,630",
+      "built": "720,761"
+    },
+    {
+      "kind": "style",
+      "text": "Support rota",
+      "prop": "box",
+      "mockup": "610x40",
+      "built": "590x40"
+    },
+    {
+      "kind": "style",
+      "text": "Support rota",
+      "prop": "position",
+      "mockup": "749,630",
+      "built": "769,989"
+    },
+    {
+      "kind": "style",
+      "text": "Customer call, follow-up notes",
+      "prop": "box",
+      "mockup": "610x40",
+      "built": "590x40"
+    },
+    {
+      "kind": "style",
+      "text": "Customer call, follow-up notes",
+      "prop": "position",
+      "mockup": "749,670",
+      "built": "769,669"
+    },
+    {
+      "kind": "missing",
+      "text": "c7e5b2f0…e95c",
+      "mockup": "td at 289,710"
+    },
+    {
+      "kind": "style",
+      "text": "7.50 h",
+      "prop": "box",
+      "mockup": "110x40",
+      "built": "39x17"
+    },
+    {
+      "kind": "style",
+      "text": "7.50 h",
+      "prop": "position",
+      "mockup": "639,710",
+      "built": "720,1041"
+    },
+    {
+      "kind": "missing",
+      "text": "Pairing on chart holiday markers",
+      "mockup": "td at 749,710"
+    },
+    {
+      "kind": "style",
+      "text": "7.00 h",
+      "prop": "box",
+      "mockup": "110x40",
+      "built": "39x17"
+    },
+    {
+      "kind": "style",
+      "text": "7.00 h",
+      "prop": "position",
+      "mockup": "639,750",
+      "built": "720,961"
+    },
+    {
+      "kind": "style",
+      "text": "Code review — holidays client",
+      "prop": "box",
+      "mockup": "610x40",
+      "built": "590x40"
+    },
+    {
+      "kind": "style",
+      "text": "Code review — holidays client",
+      "prop": "position",
+      "mockup": "749,750",
+      "built": "769,789"
+    },
+    {
+      "kind": "missing",
+      "text": "3f2c9a1e…f6a4",
+      "mockup": "td at 289,790"
+    },
+    {
+      "kind": "style",
+      "text": "6.50 h",
+      "prop": "box",
+      "mockup": "110x40",
+      "built": "39x17"
+    },
+    {
+      "kind": "style",
+      "text": "6.50 h",
+      "prop": "position",
+      "mockup": "639,790",
+      "built": "720,1001"
+    },
+    {
+      "kind": "style",
+      "text": "Sprint planning and backlog grooming",
+      "prop": "box",
+      "mockup": "610x40",
+      "built": "590x40"
+    },
+    {
+      "kind": "style",
+      "text": "Sprint planning and backlog grooming",
+      "prop": "position",
+      "mockup": "749,790",
+      "built": "769,949"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "353,882",
+      "built": "353,1319"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1372,882"
+    },
+    {
+      "kind": "style",
+      "text": "Close",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Close",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Close",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Close",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgba(0, 0, 0, 0.54)"
+    },
+    {
+      "kind": "style",
+      "text": "Close",
+      "prop": "radius",
+      "mockup": "8px",
+      "built": "50%"
+    },
+    {
+      "kind": "style",
+      "text": "Close",
+      "prop": "position",
+      "mockup": "900,234",
+      "built": "914,227"
+    },
+    {
+      "kind": "style",
+      "text": "Pick any date. The whole week it falls in, Monday to Sunday, is locked.",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Pick any date. The whole week it falls in, Monday to Sunday, is locked.",
+      "prop": "box",
+      "mockup": "432x41",
+      "built": "432x48"
+    },
+    {
+      "kind": "style",
+      "text": "Date in the week",
+      "prop": "size",
+      "mockup": "12px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Date in the week",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Date in the week",
+      "prop": "box",
+      "mockup": "432x17",
+      "built": "88x17"
+    },
+    {
+      "kind": "style",
+      "text": "Date in the week",
+      "prop": "position",
+      "mockup": "504,330",
+      "built": "518,332"
+    },
+    {
+      "kind": "missing",
+      "text": "16/12/2026",
+      "mockup": "input at 517,364"
+    },
+    {
+      "kind": "style",
+      "text": "Dates are day/month/year.",
+      "prop": "box",
+      "mockup": "432x17",
+      "built": "404x20"
+    },
+    {
+      "kind": "style",
+      "text": "Dates are day/month/year.",
+      "prop": "position",
+      "mockup": "504,400",
+      "built": "518,385"
+    },
+    {
+      "kind": "style",
+      "text": "Week of Mon 14 Dec – Sun 20 Dec 2026",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Week of Mon 14 Dec – Sun 20 Dec 2026",
+      "prop": "position",
+      "mockup": "517,442",
+      "built": "517,430"
+    },
+    {
+      "kind": "style",
+      "text": "Once it’s locked, nobody — Admins included — can add or change entries dated in this week. Locking can’t be undone here.",
+      "prop": "box",
+      "mockup": "368x61",
+      "built": "364x76"
+    },
+    {
+      "kind": "style",
+      "text": "Once it’s locked, nobody — Admins included — can add or change entries dated in this week. Locking can’t be undone here.",
+      "prop": "position",
+      "mockup": "551,536",
+      "built": "555,522"
+    },
+    {
+      "kind": "extra",
+      "text": "A",
+      "built": "div at 994,12"
+    },
+    {
+      "kind": "extra",
+      "text": "a91d04b7-2c6e-4f13-8b5d-0e7c93a2d118",
+      "built": "p at 1036,18"
+    },
+    {
+      "kind": "extra",
+      "text": "20 Nov – 20 Dec 2026",
+      "built": "span at 289,197"
+    },
+    {
+      "kind": "extra",
+      "text": "Test Day · 10 Dec",
+      "built": "tspan at 998,250"
+    },
+    {
+      "kind": "extra",
+      "text": "Thu 17 Dec 2026: 8 hours",
+      "built": "li at 289,448"
+    },
+    {
+      "kind": "extra",
+      "text": "Fri 18 Dec 2026: 8 hours",
+      "built": "li at 289,468"
+    },
+    {
+      "kind": "extra",
+      "text": "Sat 19 Dec 2026: 2 hours",
+      "built": "li at 289,488"
+    },
+    {
+      "kind": "extra",
+      "text": "Thu 10 Dec 2026: public holiday, Test Day",
+      "built": "li at 289,508"
+    },
+    {
+      "kind": "extra",
+      "text": "Everyone's entries",
+      "built": "h2 at 289,498"
+    },
+    {
+      "kind": "extra",
+      "text": "on",
+      "built": "input at 1171,498"
+    },
+    {
+      "kind": "extra",
+      "text": "Date",
+      "built": "div at 469,560"
+    },
+    {
+      "kind": "extra",
+      "text": "Sort Date in ascending order",
+      "built": "button at 496,555"
+    },
+    {
+      "kind": "extra",
+      "text": "8.00 h",
+      "built": "span at 720,681"
+    },
+    {
+      "kind": "extra",
+      "text": "Thu 17 Dec 2026",
+      "built": "span at 469,761"
+    },
+    {
+      "kind": "extra",
+      "text": "Docs: week lock runbook",
+      "built": "div at 769,749"
+    },
+    {
+      "kind": "extra",
+      "text": "Wed 16 Dec 2026",
+      "built": "span at 469,921"
+    },
+    {
+      "kind": "extra",
+      "text": "Timesheet API: locked-week check",
+      "built": "div at 769,909"
+    },
+    {
+      "kind": "extra",
+      "text": "Tue 15 Dec 2026",
+      "built": "span at 469,961"
+    },
+    {
+      "kind": "extra",
+      "text": "Mon 14 Dec 2026",
+      "built": "span at 469,1001"
+    },
+    {
+      "kind": "extra",
+      "text": "Fri 11 Dec 2026",
+      "built": "span at 469,1041"
+    },
+    {
+      "kind": "extra",
+      "text": "Data Grid sorting fixes",
+      "built": "div at 769,1029"
+    },
+    {
+      "kind": "extra",
+      "text": "Thu 10 Dec 2026",
+      "built": "span at 469,1081"
+    },
+    {
+      "kind": "extra",
+      "text": "6.00 h",
+      "built": "span at 720,1081"
+    },
+    {
+      "kind": "extra",
+      "text": "Holiday cover",
+      "built": "div at 769,1069"
+    },
+    {
+      "kind": "extra",
+      "text": "Wed 9 Dec 2026",
+      "built": "span at 469,1121"
+    },
+    {
+      "kind": "extra",
+      "text": "Reviews",
+      "built": "div at 769,1109"
+    },
+    {
+      "kind": "extra",
+      "text": "Rows per page",
+      "built": "p at 1032,1167"
+    },
+    {
+      "kind": "extra",
+      "text": "20",
+      "built": "div at 1117,1163"
+    },
+    {
+      "kind": "extra",
+      "text": "1–14 of 14",
+      "built": "p at 1197,1167"
+    },
+    {
+      "kind": "extra",
+      "text": "Previous page",
+      "built": "button at 1277,1156"
+    },
+    {
+      "kind": "extra",
+      "text": "Next page",
+      "built": "button at 1317,1156"
+    },
+    {
+      "kind": "extra",
+      "text": "Weeks run Monday to Sunday. Lock a week stops anyone adding or changing entries dated in it.",
+      "built": "div at 323,1237"
+    },
+    {
+      "kind": "extra",
+      "text": "20/12/2026",
+      "built": "input at 504,341"
+    }
+  ]
+}
