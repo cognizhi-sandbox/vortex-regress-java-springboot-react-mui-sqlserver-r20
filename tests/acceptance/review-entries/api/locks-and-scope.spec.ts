@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
 import type { Server } from "node:http";
+import { resolve } from "node:path";
 
 import {
   auth,
@@ -7,7 +9,9 @@ import {
   lockWeek,
   mustSave,
   newUser,
+  openReview,
   saveEntry,
+  signInAs,
   startProvider,
   stop,
   token,
@@ -86,12 +90,25 @@ test("[CGNZ97-C-0017] the server refuses a Reader's request for all entries with
 
 // case: CGNZ97-C-0015@v1
 test("[CGNZ97-C-0015] the daily totals come from the database view: 3 and 4 hours give 7", async ({
+  page,
   request,
 }) => {
-  const r = token({ sub: newUser("totals"), roles: ["Reader"] });
+  const sub = newUser("totals");
+  const r = token({ sub, roles: ["Reader"] });
   await mustSave(request, r, { date: "2026-12-02", hours: 3, note: "t1" });
   await mustSave(request, r, { date: "2026-12-02", hours: 4, note: "t2" });
 
+  // The totals come from a database view: db/objects.sql defines one that sums hours per date.
+  const objects = readFileSync(
+    resolve(process.cwd(), "backend/src/main/resources/db/objects.sql"),
+    "utf8",
+  );
+  const totalsView = (objects.match(/CREATE\s+VIEW\s+\S+\s+AS[\s\S]*?(?=\n\s*GO\b|$)/gi) ?? []).find(
+    (v) => /SUM\s*\(/i.test(v) && /GROUP\s+BY/i.test(v) && /hours/i.test(v),
+  );
+  expect(totalsView, "a view in db/objects.sql that sums hours grouped by date").toBeTruthy();
+
+  // The API answers 7 for that date.
   const res = await request.get("/api/entries/daily-totals", { headers: auth(r) });
   expect(res.status()).toBe(200);
   const body = (await res.json()) as unknown;
@@ -103,6 +120,16 @@ test("[CGNZ97-C-0015] the daily totals come from the database view: 3 and 4 hour
   const day = rows.filter((d) => d.date === "2026-12-02");
   expect(day).toHaveLength(1);
   expect(day[0].totalHours ?? day[0].hours).toBe(7);
+
+  // The review page chart reads 7 hours for that date.
+  await signInAs(page, r, sub, ["Reader"]);
+  await openReview(page);
+  const chart = page.getByTestId("daily-totals-chart");
+  await expect(chart).toBeVisible();
+  await expect(chart.locator('[data-testid="daily-total"][data-date="2026-12-02"]')).toHaveAttribute(
+    "data-hours",
+    "7",
+  );
 });
 
 // case: CGNZ97-C-0022@v1
@@ -110,19 +137,19 @@ test("[CGNZ97-C-0022] an Admin locks the week of a Wednesday: Monday to Sunday a
   request,
 }) => {
   const a = token({ sub: newUser("admin"), roles: ["Admin"] });
-  const res = await lockWeek(request, a, "2026-12-09"); // a Wednesday: normalised to Monday 2026-12-07
+  const res = await lockWeek(request, a, "2026-12-23"); // a Wednesday: normalised to Monday 2026-12-21
   expect(res.status()).toBeLessThan(300);
 
   for (const [date, note] of [
-    ["2026-12-07", "mon"],
-    ["2026-12-13", "sun"],
+    ["2026-12-21", "mon"],
+    ["2026-12-27", "sun"],
   ]) {
     const save = await saveEntry(request, a, { date, hours: 1, note });
     expect(save.status(), `save on ${date}`).toBe(409);
   }
   // The days either side of the week are not locked.
-  expect((await saveEntry(request, a, { date: "2026-12-06", hours: 1, note: "prev-sun" })).status())
+  expect((await saveEntry(request, a, { date: "2026-12-20", hours: 1, note: "prev-sun" })).status())
     .toBeLessThan(300);
-  expect((await saveEntry(request, a, { date: "2026-12-14", hours: 1, note: "next-mon" })).status())
+  expect((await saveEntry(request, a, { date: "2026-12-28", hours: 1, note: "next-mon" })).status())
     .toBeLessThan(300);
 });
