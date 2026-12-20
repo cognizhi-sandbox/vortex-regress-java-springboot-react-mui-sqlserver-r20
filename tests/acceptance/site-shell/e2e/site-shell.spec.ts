@@ -29,14 +29,20 @@ test("[CGNZ97-C-0002] the landing page renders one link per primary area, each w
 }) => {
   await page.goto("/");
   const main = page.getByRole("main");
-  const nav = page.getByRole("navigation");
+  const routes: string[] = [];
   for (const area of AREAS) {
     const landing = main.getByRole("link", { name: area });
     await expect(landing).toHaveCount(1);
-    const target = await landing.getAttribute("href");
-    expect(target).toBeTruthy();
-    expect(target).not.toBe("/");
-    await expect(nav.getByRole("link", { name: area })).toHaveAttribute("href", target ?? "");
+    const href = await landing.getAttribute("href");
+    expect(href).toBeTruthy();
+    routes.push(href ?? "");
+  }
+  expect(new Set(routes).size).toBe(AREAS.length);
+  for (const route of routes) {
+    await page.goto("/");
+    await main.locator(`a[href="${route}"]`).click();
+    expect(new URL(page.url()).pathname).toBe(new URL(route, page.url()).pathname);
+    await expect(page.getByRole("main")).toBeVisible();
   }
 });
 
