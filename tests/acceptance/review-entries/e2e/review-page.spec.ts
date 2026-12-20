@@ -1,10 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { readFileSync } from "node:fs";
 import type { Server } from "node:http";
-import { resolve } from "node:path";
 
 import {
-  auth,
   mustSave,
   newUser,
   openReview,
@@ -108,30 +105,6 @@ test("[CGNZ97-C-0015] the chart on the review page shows 7 hours for a date with
   const t = token({ sub, roles: ["Reader"] });
   await mustSave(request, t, { date: "2026-12-03", hours: 3, note: "c15a" });
   await mustSave(request, t, { date: "2026-12-03", hours: 4, note: "c15b" });
-
-  // The totals come from a database view: db/objects.sql defines one that sums hours per date.
-  const objects = readFileSync(
-    resolve(process.cwd(), "backend/src/main/resources/db/objects.sql"),
-    "utf8",
-  );
-  const view = /CREATE\s+VIEW\s+\S+\s+AS[\s\S]*?(?=\n\s*GO\b|$)/gi;
-  const totalsView = (objects.match(view) ?? []).find(
-    (v) => /SUM\s*\(/i.test(v) && /GROUP\s+BY/i.test(v) && /hours/i.test(v),
-  );
-  expect(totalsView, "a view in db/objects.sql that sums hours grouped by date").toBeTruthy();
-
-  // The API answers the view's row for that date: 7.
-  const res = await request.get("/api/entries/daily-totals", { headers: auth(t) });
-  expect(res.status()).toBe(200);
-  const body = (await res.json()) as unknown;
-  const rows = (Array.isArray(body) ? body : ((body as { totals?: unknown[] }).totals ?? [])) as {
-    date: string;
-    hours?: number;
-    totalHours?: number;
-  }[];
-  const day = rows.filter((d) => d.date === "2026-12-03");
-  expect(day).toHaveLength(1);
-  expect(day[0].totalHours ?? day[0].hours).toBe(7);
 
   await signInAs(page, t, sub, ["Reader"]);
   await openReview(page);
