@@ -1,0 +1,532 @@
+{
+  "key": "CGNZ97-MCK-22",
+  "mockup": "artifacts/CGNZ97-S-0003/design/mobile-lock-a-week-confirm-and-result-mobile.html",
+  "url": "http://localhost:5181/review-entries",
+  "width": 390,
+  "at": "2026-12-20T07:21:07.995Z",
+  "pixelDifference": 0.6925,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "button at 314,6"
+    },
+    {
+      "kind": "style",
+      "text": "Lock a week",
+      "prop": "position",
+      "mockup": "16,136",
+      "built": "16,189"
+    },
+    {
+      "kind": "missing",
+      "text": "+ Record a time entry",
+      "mockup": "a at 16,192"
+    },
+    {
+      "kind": "style",
+      "text": "Your hours per day",
+      "prop": "box",
+      "mockup": "195x23",
+      "built": "131x19"
+    },
+    {
+      "kind": "style",
+      "text": "0",
+      "prop": "position",
+      "mockup": "54,478",
+      "built": "83,517"
+    },
+    {
+      "kind": "missing",
+      "text": "4",
+      "mockup": "text at 54,425"
+    },
+    {
+      "kind": "missing",
+      "text": "8",
+      "mockup": "text at 54,372"
+    },
+    {
+      "kind": "style",
+      "text": "7 Dec",
+      "prop": "position",
+      "mockup": "68,492",
+      "built": "91,532"
+    },
+    {
+      "kind": "style",
+      "text": "14 Dec",
+      "prop": "position",
+      "mockup": "209,492",
+      "built": "207,532"
+    },
+    {
+      "kind": "style",
+      "text": "Review",
+      "prop": "size",
+      "mockup": "12px",
+      "built": "14px"
+    },
+    {
+      "kind": "style",
+      "text": "Review",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Review",
+      "prop": "color",
+      "mockup": "rgb(22, 63, 120)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Review",
+      "prop": "box",
+      "mockup": "130x59",
+      "built": "324x21"
+    },
+    {
+      "kind": "style",
+      "text": "Review",
+      "prop": "position",
+      "mockup": "260,781",
+      "built": "33,774"
+    },
+    {
+      "kind": "style",
+      "text": "Close",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Close",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Close",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Close",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgba(0, 0, 0, 0.54)"
+    },
+    {
+      "kind": "style",
+      "text": "Close",
+      "prop": "radius",
+      "mockup": "8px",
+      "built": "50%"
+    },
+    {
+      "kind": "style",
+      "text": "Close",
+      "prop": "box",
+      "mockup": "44x44",
+      "built": "34x34"
+    },
+    {
+      "kind": "style",
+      "text": "Close",
+      "prop": "position",
+      "mockup": "330,315",
+      "built": "312,167"
+    },
+    {
+      "kind": "style",
+      "text": "Pick any date. The whole week it falls in, Monday to Sunday, is locked.",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Pick any date. The whole week it falls in, Monday to Sunday, is locked.",
+      "prop": "box",
+      "mockup": "358x41",
+      "built": "278x48"
+    },
+    {
+      "kind": "style",
+      "text": "Pick any date. The whole week it falls in, Monday to Sunday, is locked.",
+      "prop": "position",
+      "mockup": "16,363",
+      "built": "56,217"
+    },
+    {
+      "kind": "style",
+      "text": "Date in the week",
+      "prop": "size",
+      "mockup": "12px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Date in the week",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Date in the week",
+      "prop": "box",
+      "mockup": "358x17",
+      "built": "88x17"
+    },
+    {
+      "kind": "style",
+      "text": "Date in the week",
+      "prop": "position",
+      "mockup": "16,420",
+      "built": "70,272"
+    },
+    {
+      "kind": "missing",
+      "text": "16/12/2026",
+      "mockup": "input at 29,455"
+    },
+    {
+      "kind": "style",
+      "text": "Dates are day/month/year.",
+      "prop": "box",
+      "mockup": "358x17",
+      "built": "250x20"
+    },
+    {
+      "kind": "style",
+      "text": "Dates are day/month/year.",
+      "prop": "position",
+      "mockup": "16,493",
+      "built": "70,325"
+    },
+    {
+      "kind": "style",
+      "text": "Week of Mon 14 Dec – Sun 20 Dec 2026",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Week of Mon 14 Dec – Sun 20 Dec 2026",
+      "prop": "box",
+      "mockup": "332x20",
+      "built": "252x48"
+    },
+    {
+      "kind": "style",
+      "text": "Week of Mon 14 Dec – Sun 20 Dec 2026",
+      "prop": "position",
+      "mockup": "29,536",
+      "built": "69,370"
+    },
+    {
+      "kind": "style",
+      "text": "Mon 14",
+      "prop": "position",
+      "mockup": "29,564",
+      "built": "69,426"
+    },
+    {
+      "kind": "style",
+      "text": "Tue 15",
+      "prop": "position",
+      "mockup": "77,564",
+      "built": "106,426"
+    },
+    {
+      "kind": "style",
+      "text": "Wed 16",
+      "prop": "position",
+      "mockup": "125,564",
+      "built": "142,426"
+    },
+    {
+      "kind": "style",
+      "text": "Thu 17",
+      "prop": "position",
+      "mockup": "173,564",
+      "built": "179,426"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 18",
+      "prop": "position",
+      "mockup": "221,564",
+      "built": "215,426"
+    },
+    {
+      "kind": "style",
+      "text": "Sat 19",
+      "prop": "position",
+      "mockup": "269,564",
+      "built": "252,426"
+    },
+    {
+      "kind": "style",
+      "text": "Sun 20",
+      "prop": "position",
+      "mockup": "317,564",
+      "built": "288,426"
+    },
+    {
+      "kind": "style",
+      "text": "Once it’s locked, nobody — Admins included — can add or change entries dated in this week. Locking can’t be undone here.",
+      "prop": "box",
+      "mockup": "294x61",
+      "built": "210x116"
+    },
+    {
+      "kind": "style",
+      "text": "Once it’s locked, nobody — Admins included — can add or change entries dated in this week. Locking can’t be undone here.",
+      "prop": "position",
+      "mockup": "63,630",
+      "built": "107,486"
+    },
+    {
+      "kind": "style",
+      "text": "Lock week of 14 Dec",
+      "prop": "box",
+      "mockup": "358x44",
+      "built": "184x37"
+    },
+    {
+      "kind": "style",
+      "text": "Lock week of 14 Dec",
+      "prop": "position",
+      "mockup": "16,724",
+      "built": "150,637"
+    },
+    {
+      "kind": "style",
+      "text": "Cancel",
+      "prop": "box",
+      "mockup": "358x44",
+      "built": "73x37"
+    },
+    {
+      "kind": "style",
+      "text": "Cancel",
+      "prop": "position",
+      "mockup": "16,776",
+      "built": "68,637"
+    },
+    {
+      "kind": "extra",
+      "text": "A",
+      "built": "button at 334,8"
+    },
+    {
+      "kind": "extra",
+      "text": "Record a time entry",
+      "built": "a at 16,137"
+    },
+    {
+      "kind": "extra",
+      "text": "Hours",
+      "built": "span at 33,321"
+    },
+    {
+      "kind": "extra",
+      "text": "Public holiday (NZ)",
+      "built": "span at 96,321"
+    },
+    {
+      "kind": "extra",
+      "text": "5",
+      "built": "tspan at 83,479"
+    },
+    {
+      "kind": "extra",
+      "text": "10",
+      "built": "tspan at 76,440"
+    },
+    {
+      "kind": "extra",
+      "text": "15",
+      "built": "tspan at 76,401"
+    },
+    {
+      "kind": "extra",
+      "text": "20",
+      "built": "tspan at 76,362"
+    },
+    {
+      "kind": "extra",
+      "text": "Tue 15 Dec 2026: 16 hours",
+      "built": "li at 33,570"
+    },
+    {
+      "kind": "extra",
+      "text": "Thu 17 Dec 2026: 5 hours",
+      "built": "li at 33,590"
+    },
+    {
+      "kind": "extra",
+      "text": "Fri 18 Dec 2026: 12 hours",
+      "built": "li at 33,610"
+    },
+    {
+      "kind": "extra",
+      "text": "Sat 19 Dec 2026: 14 hours",
+      "built": "li at 33,630"
+    },
+    {
+      "kind": "extra",
+      "text": "Your entries",
+      "built": "h2 at 33,620"
+    },
+    {
+      "kind": "extra",
+      "text": "Newest first · use Sort to reorder",
+      "built": "span at 33,641"
+    },
+    {
+      "kind": "extra",
+      "text": "on",
+      "built": "input at 149,631"
+    },
+    {
+      "kind": "extra",
+      "text": "Everyone's entries",
+      "built": "span at 245,640"
+    },
+    {
+      "kind": "extra",
+      "text": "Sort: Date, newest first",
+      "built": "div at 33,693"
+    },
+    {
+      "kind": "extra",
+      "text": "entryDate,desc",
+      "built": "input at 33,709"
+    },
+    {
+      "kind": "extra",
+      "text": "Sat 19 Dec 2026",
+      "built": "p at 33,753"
+    },
+    {
+      "kind": "extra",
+      "text": "4.00 h",
+      "built": "p at 315,753"
+    },
+    {
+      "kind": "extra",
+      "text": "3.00 h",
+      "built": "p at 315,816"
+    },
+    {
+      "kind": "extra",
+      "text": "Report",
+      "built": "p at 33,837"
+    },
+    {
+      "kind": "extra",
+      "text": "Fri 18 Dec 2026",
+      "built": "p at 33,1005"
+    },
+    {
+      "kind": "extra",
+      "text": "6.00 h",
+      "built": "p at 315,1005"
+    },
+    {
+      "kind": "extra",
+      "text": "Design",
+      "built": "p at 33,1026"
+    },
+    {
+      "kind": "extra",
+      "text": "Thu 17 Dec 2026",
+      "built": "p at 33,1131"
+    },
+    {
+      "kind": "extra",
+      "text": "2.50 h",
+      "built": "p at 315,1131"
+    },
+    {
+      "kind": "extra",
+      "text": "Standup",
+      "built": "p at 33,1152"
+    },
+    {
+      "kind": "extra",
+      "text": "Tue 15 Dec 2026",
+      "built": "p at 33,1257"
+    },
+    {
+      "kind": "extra",
+      "text": "8.00 h",
+      "built": "p at 315,1257"
+    },
+    {
+      "kind": "extra",
+      "text": "Build",
+      "built": "p at 33,1278"
+    },
+    {
+      "kind": "extra",
+      "text": "1–10 of 10",
+      "built": "span at 33,1387"
+    },
+    {
+      "kind": "extra",
+      "text": "Previous page",
+      "built": "button at 173,1380"
+    },
+    {
+      "kind": "extra",
+      "text": "Next page",
+      "built": "button at 280,1380"
+    },
+    {
+      "kind": "extra",
+      "text": "Weeks run Monday to Sunday. Lock a week stops anyone adding or changing entries dated in it.",
+      "built": "div at 67,1447"
+    },
+    {
+      "kind": "extra",
+      "text": "Signed in with Microsoft Entra ID",
+      "built": "span at 93,1559"
+    },
+    {
+      "kind": "extra",
+      "text": "20/12/2026",
+      "built": "input at 56,281"
+    }
+  ]
+}

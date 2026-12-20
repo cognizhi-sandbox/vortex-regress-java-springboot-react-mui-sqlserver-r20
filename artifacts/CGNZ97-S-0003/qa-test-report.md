@@ -56,19 +56,32 @@ No coverage tool was run (none declared; mutation testing is run by the platform
 
 ## Design fidelity
 
-Reference: `artifacts/CGNZ97-S-0003/design/MANIFEST.md` (MCK-17 to MCK-24, route `/review-entries`).
-Method: NOT re-measured by me. I did not run `design-measure.mjs`, because it has no sign-in option and the page needs a signed-in stand-in token and seeded data; no `qa/design/*.measure.json` exists. The verdicts below restate the implementation ticket's own measurement (`artifacts/CGNZ97-S-0003/CGNZ97-T-0012/design-check.md`) and are an input, not my comparison. Advisory only.
+Reference: `artifacts/CGNZ97-S-0003/design/MANIFEST.md` (CGNZ97-MCK-17 to MCK-24, route `/review-entries`).
+Method: ran the app (acceptance profile, stand-in sign-in, seeded entries) and measured each mockup with `design-measure.mjs` at the mockup's viewport; output in `artifacts/CGNZ97-S-0003/qa/design/`. Admin states were reached by switching on Everyone's entries (MCK-19/20) and clicking Lock a week (MCK-21/22); MCK-23/24 used a user with no entries and the Holidays stand-in answering 500. Not reached: the lock "result" banner after confirming. I fixed nothing; the differences are sample data, shell, and small control styling.
 
-DESIGN-VERDICT: CGNZ97-MCK-17 differs — per T-0012 design-check: sample data, shell and MUI grid footer differences only
-DESIGN-VERDICT: CGNZ97-MCK-18 differs — per T-0012 design-check: same classes of difference at 390
-DESIGN-VERDICT: CGNZ97-MCK-19 differs — per T-0012 design-check, not re-measured
-DESIGN-VERDICT: CGNZ97-MCK-20 differs — per T-0012 design-check, not re-measured
-DESIGN-VERDICT: CGNZ97-MCK-21 differs — per T-0012 design-check, not re-measured
-DESIGN-VERDICT: CGNZ97-MCK-22 differs — per T-0012 design-check, not re-measured
-DESIGN-VERDICT: CGNZ97-MCK-23 differs — per T-0012 design-check, not re-measured
-DESIGN-VERDICT: CGNZ97-MCK-24 differs — per T-0012 design-check, not re-measured
-- RESIDUAL: CGNZ97-MCK-17 Note column sort — mockup: sortable Note; built: not sortable (server allow-list is date and hours)
-- RESIDUAL: CGNZ97-MCK-17 pagination footer — mockup: 28px square buttons, fixed 8 rows; built: MUI Data Grid footer
+Measured: MCK-17 7.9% pixels / 89 differences; MCK-18 11.9% / 70; MCK-19 8.4% / 88; MCK-20 20.4% / 77; MCK-21 83.9% / 102 (backdrop dims the page); MCK-22 69.3% / 84; MCK-23 7.8% / 36; MCK-24 19.0% / 24.
+
+DESIGN-VERDICT: CGNZ97-MCK-17 differs — layout, copy and tokens match; sample data and minor control styling differ
+- RESIDUAL: CGNZ97-MCK-17 user chip and chart range — mockup: "Sam Whitaker", 26 Oct – 20 Dec with a Labour Day marker; built: signed-in user id, 31-day range, seeded data
+- RESIDUAL: CGNZ97-MCK-17 Note column — mockup: sortable; built: not sortable (server allow-list is date and hours)
+- RESIDUAL: CGNZ97-MCK-17 grid footer — mockup: 28px square pager buttons; built: MUI Data Grid footer
+DESIGN-VERDICT: CGNZ97-MCK-18 differs — same classes of difference at 390
+- RESIDUAL: CGNZ97-MCK-18 sample data, shell chip, grid footer — as MCK-17
+DESIGN-VERDICT: CGNZ97-MCK-19 differs — Everyone's entries table and lock control present; sample data and shell chip differ
+- RESIDUAL: CGNZ97-MCK-19 user column — mockup: shortened ids and sample names; built: seeded user ids
+DESIGN-VERDICT: CGNZ97-MCK-20 differs — as MCK-19 at 390
+- RESIDUAL: CGNZ97-MCK-20 mobile list — row spacing differs (20.4% pixels); not itemised
+DESIGN-VERDICT: CGNZ97-MCK-21 differs — dialog copy, week chips, warning and buttons match
+- RESIDUAL: CGNZ97-MCK-21 date field — mockup: label above the field and a calendar icon; built: floating outlined label, no icon
+- RESIDUAL: CGNZ97-MCK-21 dialog title spacing — mockup: title at y=252; built: y=243
+DESIGN-VERDICT: CGNZ97-MCK-22 differs — as MCK-21 at 390
+- RESIDUAL: CGNZ97-MCK-22 date field — as MCK-21
+DESIGN-VERDICT: CGNZ97-MCK-23 differs — empty state and holidays-unavailable banner present; sample data differs
+- RESIDUAL: CGNZ97-MCK-23 sample data and shell chip — as MCK-17
+DESIGN-VERDICT: CGNZ97-MCK-24 differs — as MCK-23 at 390
+- RESIDUAL: CGNZ97-MCK-24 sample data and shell chip — as MCK-17
+
+Advisory only: no deviation withholds the verdict. The conformance proposal tool answered `disabled: true`.
 
 ## Issues Found
 
