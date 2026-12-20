@@ -38,9 +38,9 @@ public class NotificationDispatcher {
     this.baseWait = baseWait;
   }
 
-  @Scheduled(fixedDelayString = "${app.notification.dispatch-interval:1s}")
+  @Scheduled(fixedDelayString = "${app.notification.dispatch-interval:250ms}")
   public void dispatch() {
-    for (PendingNotification n : outbox.due(clock.instant(), PageRequest.of(0, 20))) {
+    for (PendingNotification n : outbox.due(clock.instant(), PageRequest.of(0, 100))) {
       try {
         client.entrySaved(n.getUserId(), n.getEntryId(), n.getRequestId());
         n.sent();
