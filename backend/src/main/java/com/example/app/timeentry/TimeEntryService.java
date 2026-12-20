@@ -79,6 +79,7 @@ public class TimeEntryService {
       }
     }
     requireUnlocked(req.date());
+    requireNotFuture(req);
     TimeEntry entry = flushed(new TimeEntry(userId, req.date(), req.hours(), req.note()));
     em.refresh(entry);
     if (idempotencyKey != null) {
@@ -99,6 +100,7 @@ public class TimeEntryService {
             .orElseThrow(() -> new TimeEntryException(HttpStatus.NOT_FOUND, "No such time entry."));
     requireUnlocked(entry.getEntryDate());
     requireUnlocked(req.date());
+    requireNotFuture(req);
     String before = describe(entry);
     entry.set(req.date(), req.hours(), req.note());
     flushed(entry);
@@ -121,6 +123,12 @@ public class TimeEntryService {
             "The week of that date is locked, so no entry dated in it can be added or changed.");
       }
       throw e;
+    }
+  }
+
+  private static void requireNotFuture(TimeEntryRequest req) {
+    if (!req.isDateNotInFuture()) {
+      throw new TimeEntryException(HttpStatus.BAD_REQUEST, "Date can’t be in the future.");
     }
   }
 
