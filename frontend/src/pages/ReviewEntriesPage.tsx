@@ -145,13 +145,34 @@ export function ReviewEntriesPage() {
         />
       )}
       {!failed && loading && <LoadingFrame label="Loading your entries" />}
-      {!failed && isEmpty && (
-        <EmptyFrame
-          title="No entries yet"
-          hint="Record the hours you worked on a date and they’ll appear here, newest first, with your hours per day."
-          action={<RecordButton />}
-        />
-      )}
+      {!failed &&
+        isEmpty &&
+        (narrow ? (
+          <EmptyFrame
+            title="No entries yet"
+            hint="Record the hours you worked on a date and they’ll appear here, newest first, with your hours per day."
+            action={<RecordButton />}
+          />
+        ) : (
+          <EntriesTable
+            rows={[]}
+            rowCount={0}
+            everyone={false}
+            loading={false}
+            field={field}
+            direction={direction}
+            paging={{ page: 0, pageSize: paging.pageSize }}
+            onSort={() => undefined}
+            onPaging={() => undefined}
+            empty={
+              <EmptyFrame
+                title="No entries yet"
+                hint="Record the hours you worked on a date and they’ll appear here, newest first, with your hours per day."
+                action={<RecordButton />}
+              />
+            }
+          />
+        ))}
       {!failed && !loading && !isEmpty && totals.isSuccess && entries.isSuccess && (
         <>
           <DailyTotalsChart data={totals.data} prefix={narrow ? "Last 2 weeks · " : undefined} />

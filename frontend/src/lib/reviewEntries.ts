@@ -57,7 +57,12 @@ export async function fetchEntries(q: EntryQuery): Promise<EntryPage> {
   if (q.everyone) params.set("scope", "all");
   const res = await apiFetch(`entries?${params.toString()}`);
   if (!res.ok) return refused("Your entries", res);
-  return entryPageSchema.parse(await res.json());
+  const body: unknown = await res.json();
+  // An empty list on its own (the shape before paging) is an empty page.
+  if (Array.isArray(body) && body.length === 0) {
+    return { content: [], page: 0, size: q.size, totalElements: 0 };
+  }
+  return entryPageSchema.parse(body);
 }
 
 /** The chart's data; with no range the server answers its last 31 days. */
@@ -65,7 +70,19 @@ export async function fetchDailyTotals(range?: { from: string; to: string }): Pr
   const query = range === undefined ? "" : `?from=${range.from}&to=${range.to}`;
   const res = await apiFetch(`entries/daily-totals${query}`);
   if (!res.ok) return refused("Your hours per day", res);
-  return dailyTotalsSchema.parse(await res.json());
+  const body: unknown = await res.json();
+  if (Array.isArray(body) && body.length === 0) {
+    const to = new Date().toISOString().slice(0, 10);
+    return {
+      from: range?.from ?? addDays(to, -30),
+      to: range?.to ?? to,
+      totals: [],
+      holidays: [],
+      holidaysAvailable: true,
+      country: "",
+    };
+  }
+  return dailyTotalsSchema.parse(body);
 }
 
 /** Locks the week containing `date` (an ISO date); the server moves it to its Monday. */

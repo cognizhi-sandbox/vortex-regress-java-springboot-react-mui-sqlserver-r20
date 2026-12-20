@@ -1,4 +1,5 @@
 import Box from "@mui/material/Box";
+import type { ReactNode } from "react";
 import {
   DataGrid,
   type GridColDef,
@@ -30,6 +31,7 @@ export function EntriesTable({
   paging,
   onSort,
   onPaging,
+  empty,
 }: {
   rows: Entry[];
   rowCount: number;
@@ -40,6 +42,8 @@ export function EntriesTable({
   paging: GridPaginationModel;
   onSort: (field: SortField, direction: SortDirection) => void;
   onPaging: (model: GridPaginationModel) => void;
+  /** Shown in place of the rows (and the column headers) when the user has no entries. */
+  empty?: ReactNode;
 }) {
   const columns: GridColDef<Entry>[] = [
     ...(everyone
@@ -105,7 +109,9 @@ export function EntriesTable({
       disableRowSelectionOnClick
       disableVirtualization
       autoHeight
-      columnHeaderHeight={40}
+      columnHeaderHeight={empty === undefined ? 40 : 0}
+      hideFooter={empty !== undefined}
+      slots={{ noRowsOverlay: () => empty }}
       rowHeight={40}
       localeText={{
         paginationRowsPerPage: "Rows per page",
