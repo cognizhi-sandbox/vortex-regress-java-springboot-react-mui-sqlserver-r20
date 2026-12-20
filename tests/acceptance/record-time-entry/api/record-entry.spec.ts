@@ -91,9 +91,11 @@ test("[CGNZ97-C-0025] a Notification error does not fail the save, which answers
   expect(res.status()).toBeLessThan(300);
   expect(elapsed).toBeLessThan(1000);
 
-  // The save is shown by the response itself (the stored entry's key), not by GET /api/entries.
+  // Read the stored row back: the save must have persisted despite the Notification error.
   const saved = (await res.json()) as { id?: number | string };
   expect(saved.id).toBeDefined();
+  const row = (await listEntries(request, t)).find((e) => e.note === note);
+  expect(row?.hours).toBe(1);
   await expect
     .poll(() => logLines().slice(before).some((l) => /notif/i.test(l) && /warn|error|fail/i.test(l)))
     .toBe(true);
@@ -155,8 +157,9 @@ test("[CGNZ97-C-0029] exactly one structured log line is written for a save", as
 });
 
 // case: CGNZ97-C-0030@v1
-// The database cannot be reached by SQL from a Playwright spec, so "any means" is covered by the two
-// ways the API has of writing a note: an insert (POST) and an update (PUT); both run the trigger.
+// The suite has no SQL client (no SQL Server driver or sqlcmd in the acceptance runner), so the direct
+// INSERT and UPDATE of the case cannot be run. The nearest observable path is the API's insert (POST)
+// and update (PUT); the stored note is read back from the list. Raised in the submission summary.
 test("[CGNZ97-C-0030] the note '  worked   on  report  ' is stored as 'worked on report' on insert and on update", async ({
   request,
 }) => {
