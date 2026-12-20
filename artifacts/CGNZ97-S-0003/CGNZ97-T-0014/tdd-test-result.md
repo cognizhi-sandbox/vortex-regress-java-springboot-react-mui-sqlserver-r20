@@ -10,3 +10,5 @@ Green, after adding the tests (`cd frontend`):
 - `npm run format:check` (root): all files formatted
 
 Stryker was started locally but takes longer than the session allows; the platform's next mutation run gives the score.
+
+TDD-RESULT: 180 passed, 0 failed
