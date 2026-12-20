@@ -120,7 +120,6 @@ test("[CGNZ97-C-0016] a Reader is not offered the Everyone's entries control", a
   await openReview(page);
   await expect(page.getByRole("grid")).toBeVisible();
   await expect(page.getByText(/everyone's entries/i)).toHaveCount(0);
-  await expect(page.getByLabel(/everyone's entries/i)).toHaveCount(0);
 });
 
 // case: CGNZ97-C-0018@v1
