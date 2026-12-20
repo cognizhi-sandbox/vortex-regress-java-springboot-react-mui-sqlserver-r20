@@ -7,3 +7,5 @@
 **Files added (frontend/src):** `lib/reviewEntries.test.ts`, `components/EntriesList.test.tsx`, `components/EntriesTable.test.tsx`, `components/LockWeekDialog.test.tsx`, `components/DailyTotalsChart.test.tsx`, `components/SoftAlert.test.tsx`.
 
 Not covered this round: `RecordTimeEntryPage.tsx`, `ReviewEntriesPage.tsx`, backend classes in the list.
+
+CODE-REVIEW: self-review — sub-agent not run for a tests-only diff; read all six test files: no production code touched, no skipped or conditional tests, fake timers restored in afterEach, globals unstubbed; no findings to fix.
