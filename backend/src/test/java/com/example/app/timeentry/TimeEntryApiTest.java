@@ -82,7 +82,7 @@ class TimeEntryApiTest {
         .authorities(new SimpleGrantedAuthority("ROLE_Reader"));
   }
 
-  private MockMvcTester.MockMvcRequestBuilder post(String sub, String json) {
+  private MockMvcTester.MockMvcRequestBuilder save(String sub, String json) {
     return mvc.post()
         .uri("/api/time-entries")
         .with(reader(sub))
@@ -96,7 +96,7 @@ class TimeEntryApiTest {
   }
 
   private long created(String sub, String date, Object hours, String note) {
-    var res = post(sub, body(date, hours, note)).exchange();
+    var res = save(sub, body(date, hours, note)).exchange();
     assertThat(res).hasStatus(201);
     return ((Number)
             com.jayway.jsonpath.JsonPath.read(res.getResponse().getContentAsString(), "$.id"))
@@ -112,7 +112,7 @@ class TimeEntryApiTest {
   @DisplayName("[CGNZ97-C-0023] a Reader's saved entry carries their own user id")
   void storesTheTokensSubject() {
     var res =
-        post(
+        save(
                 "reader-23",
                 "{\"date\":\"%s\",\"hours\":2,\"note\":\"c23\",\"userId\":\"someone-else\"}"
                     .formatted(PAST))
@@ -163,7 +163,7 @@ class TimeEntryApiTest {
     notification.stubFor(
         post(urlEqualTo("/v1/notifications")).willReturn(aResponse().withStatus(500)));
     long started = System.nanoTime();
-    var res = post("reader-25", body(PAST, 1, "c25")).exchange();
+    var res = save("reader-25", body(PAST, 1, "c25")).exchange();
     long ms = (System.nanoTime() - started) / 1_000_000;
     assertThat(res).hasStatus(201);
     assertThat(ms).isLessThan(1000);
@@ -176,7 +176,7 @@ class TimeEntryApiTest {
   void savesAreFast() {
     for (int i = 0; i < 50; i++) {
       long started = System.nanoTime();
-      var res = post("reader-26", body(PAST, 1, "c26")).exchange();
+      var res = save("reader-26", body(PAST, 1, "c26")).exchange();
       assertThat(res).hasStatus(201);
       assertThat((System.nanoTime() - started) / 1_000_000).isLessThan(1000);
     }
@@ -263,14 +263,14 @@ class TimeEntryApiTest {
   @Test
   @DisplayName("[CGNZ97-C-0036] the server answers 400 to Hours 0 and stores nothing")
   void rejectsHoursZero() {
-    assertThat(post("reader-36", body(PAST, 0, "c36")).exchange()).hasStatus(400);
+    assertThat(save("reader-36", body(PAST, 0, "c36")).exchange()).hasStatus(400);
     assertThat(count("c36")).isZero();
   }
 
   @Test
   @DisplayName("[CGNZ97-C-0036] the server answers 400 to Hours above 24")
   void rejectsHoursAbove24() {
-    assertThat(post("reader-36", body(PAST, 25, "c36b")).exchange()).hasStatus(400);
+    assertThat(save("reader-36", body(PAST, 25, "c36b")).exchange()).hasStatus(400);
     assertThat(count("c36b")).isZero();
   }
 
@@ -278,7 +278,7 @@ class TimeEntryApiTest {
   @DisplayName("[CGNZ97-C-0037] the server answers 400 to a date of tomorrow and stores nothing")
   void rejectsTomorrow() {
     String tomorrow = LocalDate.now(ZoneOffset.ofHours(14)).plusDays(1).toString();
-    assertThat(post("reader-37", body(tomorrow, 2, "c37")).exchange()).hasStatus(400);
+    assertThat(save("reader-37", body(tomorrow, 2, "c37")).exchange()).hasStatus(400);
     assertThat(count("c37")).isZero();
   }
 
@@ -286,7 +286,7 @@ class TimeEntryApiTest {
   @DisplayName("[CGNZ97-C-0038] a save dated in a locked week is refused with a message")
   void refusesALockedWeek() {
     jdbc.update("INSERT INTO locked_week (week_start) VALUES ('2026-10-12')");
-    var res = post("reader-38", body("2026-10-14", 2, "c38")).exchange();
+    var res = save("reader-38", body("2026-10-14", 2, "c38")).exchange();
     assertThat(res).hasStatus(409);
     assertThat(res.getResponse().getContentAsString()).containsIgnoringCase("locked");
     assertThat(count("c38")).isZero();
@@ -308,7 +308,7 @@ class TimeEntryApiTest {
       assertThat(res).hasStatus(201);
     }
     assertThat(count("idem")).isEqualTo(1);
-    assertThat(post("reader-idem", body(PAST, 1, "idem")).header("Idempotency-Key", "nope").exchange())
+    assertThat(save("reader-idem", body(PAST, 1, "idem")).header("Idempotency-Key", "nope").exchange())
         .hasStatus(400);
   }
 
