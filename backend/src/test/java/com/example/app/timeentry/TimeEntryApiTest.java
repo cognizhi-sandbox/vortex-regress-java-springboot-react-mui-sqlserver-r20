@@ -99,8 +99,12 @@ class TimeEntryApiTest {
     var res = save(sub, body(date, hours, note)).exchange();
     assertThat(res).hasStatus(201);
     return ((Number)
-            com.jayway.jsonpath.JsonPath.read(res.getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8), "$.id"))
+            com.jayway.jsonpath.JsonPath.read(text(res), "$.id"))
         .longValue();
+  }
+
+  private static String text(org.springframework.test.web.servlet.assertj.MvcTestResult res) {
+    return new String(res.getResponse().getContentAsByteArray(), java.nio.charset.StandardCharsets.UTF_8);
   }
 
   private int count(String note) {
@@ -194,7 +198,7 @@ class TimeEntryApiTest {
 
   private double counter() {
     String text =
-        mvc.get().uri("/actuator/prometheus").with(jwt()).exchange().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        text(mvc.get().uri("/actuator/prometheus").with(jwt()).exchange());
     return text.lines()
         .filter(l -> l.startsWith("time_entries_saved_total"))
         .mapToDouble(l -> Double.parseDouble(l.substring(l.lastIndexOf(' ') + 1)))
@@ -288,7 +292,7 @@ class TimeEntryApiTest {
     jdbc.update("INSERT INTO locked_week (week_start) VALUES ('2026-10-12')");
     var res = save("reader-38", body("2026-10-14", 2, "c38")).exchange();
     assertThat(res).hasStatus(409);
-    assertThat(res.getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8)).containsIgnoringCase("locked");
+    assertThat(text(res)).containsIgnoringCase("locked");
     assertThat(count("c38")).isZero();
   }
 
