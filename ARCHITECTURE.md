@@ -24,6 +24,10 @@ Users use the React web app, which calls the Spring Boot API and signs users in 
 two outside systems through their contracts: Holidays (`holidays.v3`) and Notification
 (`notification.v1`).
 
+## Data model
+
+`app_user` (id, name, email). `time_entries` (id, user_id, entry_date, hours, note): only the signing-in user's id is personal data; a database trigger tidies the note. `locked_week` is read when saving and written by review-entries. Supporting tables: `idempotency_key` (user, key, entry), `audit_record` (append-only), `pending_notification` (outbox). The schema is `backend/src/main/resources/db/schema.sql`; behaviour is in the `record-time-entry` specs.
+
 ## Data flow
 
 The browser loads the frontend. In development Vite serves it and sends `/api` to the backend; in
@@ -67,3 +71,6 @@ a dot is a file, any other path not under `/api`, `/actuator` or `/v3` loads the
 - One shell, one navigation: every page renders in the shared layout, and a new primary area adds one
   entry to the single `primaryAreas` list, never its own menu or state screens. Authored in change
   `cgnz97-i-0001-bootstrap-landing-page-and`.
+- A change to an entry writes its audit row in the same transaction through one `AuditWriter`, and the application's database account can only insert and read `audit_record`. Rationale: no code path can skip or rewrite the trail. Authored in change `cgnz97-i-0002-record-a-time-entry`.
+- An outside call is never made inside a database transaction: the service writes a `pending_notification` row with the entry and a scheduled dispatcher sends it after commit with bounded, jittered retries. Rationale: an outside failure never fails or delays a save. Authored in change `cgnz97-i-0002-record-a-time-entry`.
+- A create endpoint takes an `Idempotency-Key` and stores it with the result, so a repeat creates nothing. Authored in change `cgnz97-i-0002-record-a-time-entry`.
