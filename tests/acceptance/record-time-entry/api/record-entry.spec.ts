@@ -9,7 +9,6 @@ import {
   OPEN_DATE,
   auth,
   futureDate,
-  listEntries,
   lockWeek,
   logLines,
   mustSave,
@@ -126,6 +125,66 @@ public class Sql {
   }
 }
 `;
+const ROWS_JAVA = `import java.sql.*;
+
+/**
+ * Reads stored entries for the Record-a-time-entry cases without GET /api/entries (a later capability).
+ * Run as \`java -cp <mssql-jdbc jar> Rows.java <note>\` against the application's database: it finds the
+ * running application's schema (as Sql.java does) and prints one line per row whose note equals <note>,
+ * as "column=value" pairs joined by "|".
+ */
+public class Rows {
+  public static void main(String[] a) throws Exception {
+    try (Connection c = DriverManager.getConnection(
+        System.getenv("DATABASE_URL"), System.getenv("DATABASE_USER"), System.getenv("DATABASE_PASSWORD"))) {
+      String schema = null, table = null;
+      try (PreparedStatement p = c.prepareStatement(
+          "SELECT TOP 1 s.name, t.name FROM sys.schemas s JOIN sys.tables t ON t.schema_id = s.schema_id"
+              + " JOIN sys.columns k ON k.object_id = t.object_id AND k.name = 'note'"
+              + " WHERE s.name LIKE 't[_]%' AND APPLOCK_TEST('public', s.name, 'Exclusive', 'Session') = 0"
+              + " ORDER BY s.schema_id DESC");
+          ResultSet r = p.executeQuery()) {
+        if (r.next()) { schema = r.getString(1); table = r.getString(2); }
+      }
+      if (schema == null) throw new IllegalStateException("no schema with a table holding a note column");
+      try (PreparedStatement p = c.prepareStatement("SELECT * FROM [" + schema + "].[" + table + "] WHERE [note] = ?")) {
+        p.setString(1, a[0]);
+        try (ResultSet r = p.executeQuery()) {
+          ResultSetMetaData m = r.getMetaData();
+          while (r.next()) {
+            StringBuilder b = new StringBuilder();
+            for (int i = 1; i <= m.getColumnCount(); i++) {
+              if (i > 1) b.append("|");
+              b.append(m.getColumnName(i)).append("=").append(r.getString(i));
+            }
+            System.out.println(b);
+          }
+        }
+      }
+    }
+  }
+}
+`;
+/** The stored rows with this note, read by SQL: each row maps a column name to its value as text. */
+function storedRows(note: string): Record<string, string>[] {
+  const jar = execFileSync("bash", [
+    "-c",
+    'ls "$HOME"/.m2/repository/com/microsoft/sqlserver/mssql-jdbc/*/mssql-jdbc-*.jar | head -1',
+  ])
+    .toString()
+    .trim();
+  expect(jar, "the SQL Server JDBC driver is in the local Maven repository").not.toEqual("");
+  const dir = mkdtempSync(join(tmpdir(), "rows-"));
+  const file = join(dir, "Rows.java");
+  writeFileSync(file, ROWS_JAVA);
+  const out = execFileSync("java", ["-cp", jar, file, note], { encoding: "utf8" });
+  return out
+    .split("\n")
+    .filter(Boolean)
+    .map((l) => Object.fromEntries(l.split("|").map((kv) => kv.split(/=(.*)/s).slice(0, 2) as [string, string])));
+}
+const col = (r: Record<string, string> | undefined, re: RegExp) =>
+  r ? Object.entries(r).find(([k]) => re.test(k))?.[1] : undefined;
 const mark = (p: string) => `${p}-${Math.random().toString(36).slice(2, 8)}`;
 
 // case: CGNZ97-C-0023@v1
@@ -141,9 +200,9 @@ test("[CGNZ97-C-0023] a Reader's saved entry carries their own user id, whatever
   });
   expect(res.status()).toBeLessThan(300);
 
-  const rows = await listEntries(request, t);
-  const row = rows.find((e) => e.note === note);
-  expect(row?.userId).toBe(sub);
+  const rows = storedRows(note);
+  expect(rows).toHaveLength(1);
+  expect(col(rows[0], /^user_?id$/i)).toBe(sub);
 });
 
 // case: CGNZ97-C-0024@v1
@@ -163,8 +222,9 @@ test("[CGNZ97-C-0024] a change to own entry in a locked week is refused and the 
   expect(res.status()).toBeGreaterThanOrEqual(400);
   expect(res.status()).toBeLessThan(500);
 
-  const row = (await listEntries(request, t)).find((e) => e.note === note);
-  expect(row?.hours).toBe(2);
+  const rows = storedRows(note);
+  expect(rows).toHaveLength(1);
+  expect(Number(col(rows[0], /^hours$/i))).toBe(2);
 });
 
 // case: CGNZ97-C-0025@v1
@@ -185,8 +245,9 @@ test("[CGNZ97-C-0025] a Notification error does not fail the save, which answers
   // Read the stored row back: the save must have persisted despite the Notification error.
   const saved = (await res.json()) as { id?: number | string };
   expect(saved.id).toBeDefined();
-  const row = (await listEntries(request, t)).find((e) => e.note === note);
-  expect(row?.hours).toBe(1);
+  const rows = storedRows(note);
+  expect(rows).toHaveLength(1);
+  expect(Number(col(rows[0], /^hours$/i))).toBe(1);
   await expect
     .poll(() => logLines().slice(before).some((l) => /notif/i.test(l) && /warn|error|fail/i.test(l)))
     .toBe(true);
@@ -280,6 +341,7 @@ test("[CGNZ97-C-0031] a stored entry holds only user id, date, hours and note (p
   const table = dbFile("schema.sql")
     .split(/create\s+table/i)
     .slice(1)
+    .map((t) => t.split(/;|\balter\s+table/i)[0])
     .find((t) => /\bnote\b/i.test(t));
   expect(table, "schema.sql has a table with a note column").toBeDefined();
   const columns = (table ?? "")
@@ -297,15 +359,13 @@ test("[CGNZ97-C-0031] a stored entry holds only user id, date, hours and note (p
   const note = mark("c31");
   await mustSave(request, t, { date: OPEN_DATE, hours: 3, note });
 
-  const row = (await listEntries(request, t)).find((e) => e.note === note) as
-    | Record<string, unknown>
-    | undefined;
-  expect(row).toBeDefined();
-  const allowed = new Set(["id", "userId", "date", "entryDate", "hours", "note"]);
-  expect(Object.keys(row ?? {}).filter((k) => !allowed.has(k))).toEqual([]);
-  expect(row?.userId).toBe(sub);
-  expect(row?.hours).toBe(3);
-  expect(JSON.stringify(row)).not.toMatch(/@|email|name/i);
+  const rows = storedRows(note);
+  expect(rows).toHaveLength(1);
+  const row = rows[0];
+  const allowed = /^(id|user_?id|entry_?date|date|hours|note)$/i;
+  expect(Object.keys(row).filter((k) => !allowed.test(k))).toEqual([]);
+  expect(col(row, /^user_?id$/i)).toBe(sub);
+  expect(Number(col(row, /^hours$/i))).toBe(3);
 });
 
 // case: CGNZ97-C-0032@v1
@@ -327,7 +387,7 @@ test("[CGNZ97-C-0036] the server answers 400 to Hours 0 and stores nothing", asy
   const note = mark("c36");
   const res = await saveEntry(request, t, { date: OPEN_DATE, hours: 0, note });
   expect(res.status()).toBe(400);
-  expect((await listEntries(request, t)).filter((e) => e.note === note)).toHaveLength(0);
+  expect(storedRows(note)).toHaveLength(0);
 });
 
 // case: CGNZ97-C-0037@v1
@@ -338,7 +398,7 @@ test("[CGNZ97-C-0037] the server answers 400 to a date of tomorrow and stores no
   const note = mark("c37");
   const res = await saveEntry(request, t, { date: futureDate(1), hours: 2, note });
   expect(res.status()).toBe(400);
-  expect((await listEntries(request, t)).filter((e) => e.note === note)).toHaveLength(0);
+  expect(storedRows(note)).toHaveLength(0);
 });
 
 // case: CGNZ97-C-0038@v1
@@ -352,5 +412,5 @@ test("[CGNZ97-C-0038] a save dated in a locked week is refused with a message th
   const res = await saveEntry(request, t, { date: "2026-10-14", hours: 2, note });
   expect(res.status()).toBe(409);
   expect(await res.text()).toMatch(/lock/i);
-  expect((await listEntries(request, t)).filter((e) => e.note === note)).toHaveLength(0);
+  expect(storedRows(note)).toHaveLength(0);
 });
