@@ -6,6 +6,7 @@ import static com.github.tomakehurst.wiremock.client.WireMock.post;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
 import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 
 import com.example.app.TestDatabase;
@@ -132,7 +133,8 @@ class TimeEntryApiTest {
   @DisplayName("[CGNZ97-C-0024] a change to an own entry in a locked week is refused")
   void refusesAChangeInALockedWeek() {
     long id = created("reader-24", "2026-10-07", 2, "c24");
-    jdbc.update("INSERT INTO locked_week (week_start) VALUES ('2026-10-05')");
+    assertThatCode(() -> jdbc.update("INSERT INTO locked_week (week_start) VALUES ('2026-10-05')"))
+        .doesNotThrowAnyException();
     var res =
         mvc.put()
             .uri("/api/time-entries/" + id)
@@ -231,8 +233,11 @@ class TimeEntryApiTest {
   @Test
   @DisplayName("[CGNZ97-C-0030] the database trigger tidies the note on insert and on update")
   void triggerTidiesNote() {
-    jdbc.update(
-        "INSERT INTO time_entries (user_id, entry_date, hours, note) VALUES ('t30', '2026-09-02', 1, '  worked   on  report  ')");
+    assertThatCode(
+            () ->
+                jdbc.update(
+                    "INSERT INTO time_entries (user_id, entry_date, hours, note) VALUES ('t30', '2026-09-02', 1, '  worked   on  report  ')"))
+        .doesNotThrowAnyException();
     assertThat(
             jdbc.queryForObject(
                 "SELECT note FROM time_entries WHERE user_id = 't30'", String.class))
@@ -289,7 +294,8 @@ class TimeEntryApiTest {
   @Test
   @DisplayName("[CGNZ97-C-0038] a save dated in a locked week is refused with a message")
   void refusesALockedWeek() {
-    jdbc.update("INSERT INTO locked_week (week_start) VALUES ('2026-10-12')");
+    assertThatCode(() -> jdbc.update("INSERT INTO locked_week (week_start) VALUES ('2026-10-12')"))
+        .doesNotThrowAnyException();
     var res = save("reader-38", body("2026-10-14", 2, "c38")).exchange();
     assertThat(res).hasStatus(409);
     assertThat(text(res)).containsIgnoringCase("locked");
