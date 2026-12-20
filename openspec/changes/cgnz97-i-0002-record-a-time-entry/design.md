@@ -11,6 +11,7 @@
 - `time_entries(id, user_id, entry_date, hours, note)`; no other personal data. Regenerate `db/schema.sql`.
 - Trigger in `db/objects.sql` on insert and update: trims the note and collapses runs of spaces to one (the `GO` separator, `{schema}`-qualified names).
 - Locked weeks table is read here; it is written by the week-lock stored procedure (next feature).
+- Backup (REC-001, OBS-109): the SQL Server database holding `time_entries` and the locked weeks table is backed up automatically by the hosting platform's scheduled backup job, with a full backup at least every 24 h and no manual step. Backups are kept for 35 days. They are stored apart from the primary, in a separate storage account in a different availability zone or region, with access limited to the backup job and the restore role. A restore into a scratch database is rehearsed every quarter, checked by counting the rows of `time_entries` against the source and recorded with its date and result.
 
 ## Interfaces
 
