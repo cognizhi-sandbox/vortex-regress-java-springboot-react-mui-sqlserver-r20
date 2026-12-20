@@ -83,9 +83,9 @@ test("[CGNZ97-C-0015] [CGNZ97-C-0018] the chart shows 7 hours for a date and mar
   await expect(
     chart.locator('[data-testid="daily-total"][data-date="2026-12-03"]'),
   ).toHaveAttribute("data-hours", "7");
-  await expect(
-    chart.locator('[data-testid="holiday-marker"][data-date="2026-12-10"]'),
-  ).toHaveCount(1);
+  await expect(chart.locator('[data-testid="holiday-marker"][data-date="2026-12-10"]')).toHaveCount(
+    1,
+  );
 });
 
 test("[CGNZ97-C-0013] [CGNZ97-C-0014] the table lists own entries and sorts by Hours", async ({

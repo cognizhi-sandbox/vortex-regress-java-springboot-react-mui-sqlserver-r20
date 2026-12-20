@@ -8,11 +8,11 @@ afterEach(() => {
   window.history.pushState({}, "", "/");
 });
 
-async function open(path: string) {
+async function open(path: string, answer: (url: string) => unknown = () => []) {
   window.history.pushState({}, "", path);
   vi.stubGlobal(
     "fetch",
-    vi.fn(async () => Response.json([])),
+    vi.fn(async (url: string) => Response.json(answer(url))),
   );
   vi.stubGlobal(
     "matchMedia",
@@ -43,7 +43,18 @@ describe("App routes", () => {
   });
 
   it("serves Review entries at its route", async () => {
-    await open("/review-entries");
+    await open("/review-entries", (url) =>
+      url.includes("daily-totals")
+        ? {
+            from: "2026-11-20",
+            to: "2026-12-20",
+            totals: [],
+            holidays: [],
+            holidaysAvailable: true,
+            country: "NZ",
+          }
+        : { content: [], page: 0, size: 20, totalElements: 0 },
+    );
     const main = within(await screen.findByRole("main"));
     expect(main.getByRole("heading", { level: 1 }).textContent).toBe("Review entries");
     expect(await screen.findByTestId("empty-frame")).toBeDefined();

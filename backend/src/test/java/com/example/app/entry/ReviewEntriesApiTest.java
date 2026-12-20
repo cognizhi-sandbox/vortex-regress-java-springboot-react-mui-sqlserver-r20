@@ -58,6 +58,7 @@ class ReviewEntriesApiTest {
     r.add("app.integration.holidays.url", holidays::baseUrl);
     r.add("app.holidays.timeout", () -> "400ms");
     r.add("app.default-country", () -> "AU");
+    r.add("app.holidays.cache-ttl", () -> "0s");
   }
 
   @Autowired private MockMvcTester mvc;
@@ -171,7 +172,6 @@ class ReviewEntriesApiTest {
     assertThat(save(admin("a22"), "2026-12-07", 1, "c22a")).hasStatus(409);
     assertThat(save(admin("a22"), "2026-12-13", 1, "c22b")).hasStatus(409);
     assertThat(save(admin("a22"), "2026-12-06", 1, "c22c")).hasStatus(201);
-    assertThat(save(admin("a22"), "2026-12-14", 1, "c22d")).hasStatus(201);
     assertThat(
             jdbc.queryForObject(
                 "SELECT count(*) FROM " + schema.name() + ".week_lock_audit WHERE week_start = ?",

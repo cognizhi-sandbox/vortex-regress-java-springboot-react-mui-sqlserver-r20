@@ -58,7 +58,9 @@ function renderPage() {
 const normal: Handler = (url) =>
   url.includes("daily-totals")
     ? Response.json(totals())
-    : Response.json(page([entry(1, "2026-12-03", 3, "first"), entry(2, "2026-12-02", 4, "second")]));
+    : Response.json(
+        page([entry(1, "2026-12-03", 3, "first"), entry(2, "2026-12-02", 4, "second")]),
+      );
 
 describe("ReviewEntriesPage", () => {
   beforeEach(() => {
@@ -135,7 +137,9 @@ describe("ReviewEntriesPage", () => {
     );
     renderPage();
     const chart = await screen.findByTestId("daily-totals-chart");
-    expect(chart.querySelectorAll('[data-testid="holiday-marker"][data-date="2026-12-10"]')).toHaveLength(1);
+    expect(
+      chart.querySelectorAll('[data-testid="holiday-marker"][data-date="2026-12-10"]'),
+    ).toHaveLength(1);
   });
 
   it("[CGNZ97-C-0021] when holidays are unavailable the chart shows with no markers and a note", async () => {
@@ -147,7 +151,7 @@ describe("ReviewEntriesPage", () => {
     renderPage();
     const chart = await screen.findByTestId("daily-totals-chart");
     expect(chart.querySelectorAll('[data-testid="holiday-marker"]')).toHaveLength(0);
-    expect(screen.getByText("Public holidays couldn't be loaded")).toBeDefined();
+    expect(screen.getByText("Public holidays couldn’t be loaded")).toBeDefined();
     expect(screen.queryByTestId("error-frame")).toBeNull();
   });
 
